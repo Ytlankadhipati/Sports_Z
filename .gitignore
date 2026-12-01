@@ -48,3 +48,12 @@ app.*.map.json
 .widget_preview/
 
 client/build/
+
+# Local environment and machine-specific files
+client/.env
+android/local.properties
+
+# Android generated files and crash logs
+android/.gradle/
+android/.kotlin/
+android/hs_err_pid*.log

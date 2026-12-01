@@ -142,9 +142,12 @@ class _EmailLoginScreenState extends ConsumerState<EmailLoginScreen> {
                         hint: 'name@example.com',
                         keyboardType: TextInputType.emailAddress,
                         validator: (v) {
-                          if (v == null || v.trim().isEmpty)
+                          if (v == null || v.trim().isEmpty) {
                             return 'Please enter your email';
-                          if (!v.contains('@')) return 'Enter a valid email';
+                          }
+                          if (!v.contains('@')) {
+                            return 'Enter a valid email';
+                          }
                           return null;
                         },
                       ),
@@ -166,9 +169,12 @@ class _EmailLoginScreenState extends ConsumerState<EmailLoginScreen> {
                               setState(() => _obscurePass = !_obscurePass),
                         ),
                         validator: (v) {
-                          if (v == null || v.isEmpty)
+                          if (v == null || v.isEmpty) {
                             return 'Please enter your password';
-                          if (v.length < 6) return 'At least 6 characters';
+                          }
+                          if (v.length < 6) {
+                            return 'At least 6 characters';
+                          }
                           return null;
                         },
                       ),

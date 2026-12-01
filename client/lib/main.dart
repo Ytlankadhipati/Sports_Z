@@ -1,12 +1,26 @@
-import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/config/firebase_options.dart';
 import 'core/navigation/navigator_key.dart';
+import 'features/account/presentation/screens/account_screen.dart';
+import 'features/achievements/presentation/achievements_screen.dart';
 import 'features/auth/presentation/controllers/auth_controller.dart';
 import 'features/auth/presentation/screens/session_expired_screen.dart';
 import 'features/auth/presentation/screens/splash_screen.dart';
+import 'features/documents/presentation/documents_screen.dart';
+import 'features/events/presentation/screens/events_screen.dart';
+import 'features/home/routes.dart';
+import 'features/m4_common/m4_hub_screen.dart';
+import 'features/media/presentation/media_gallery_screen.dart';
+import 'features/messages/presentation/screens/conversations_screen.dart';
+import 'features/notifications/routes.dart';
+import 'features/opportunities/presentation/screens/opportunities_screen.dart';
+import 'features/performance/presentation/performance_screen.dart';
+import 'features/profile/presentation/screens/sportsz_id_screen.dart';
+import 'features/settings/routes.dart';
+import 'features/verification/presentation/verification_screen.dart';
 import 'shared/theme/app_theme.dart';
 
 void main() async {
@@ -40,6 +54,23 @@ class MyApp extends ConsumerWidget {
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: ThemeMode.light,
+      routes: {
+        ...homeRoutes,
+        ...notificationsRoutes,
+        ...settingsRoutes,
+        '/performance': (_) => const PerformanceScreen(),
+        '/achievements': (_) => const AchievementsScreen(),
+        '/media': (_) => const MediaGalleryScreen(),
+        '/documents': (_) => const DocumentsScreen(),
+        '/verification': (_) => const VerificationScreen(),
+        '/sportsz-id': (_) => const SportsZIdScreen(),
+        '/coach-links': (_) => const M4HubScreen(),
+        '/connections': (_) => const M4HubScreen(),
+        '/messages': (_) => const ConversationsScreen(),
+        '/events': (_) => const EventsScreen(),
+        '/opportunities': (_) => const OpportunitiesScreen(),
+        '/settings/account': (_) => const AccountScreen(),
+      },
       home: const SplashScreen(),
     );
   }

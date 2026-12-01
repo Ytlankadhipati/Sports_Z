@@ -1,3 +1,4 @@
+
 import logging
 from typing import Any
 from fastapi import FastAPI, HTTPException, Request, status
@@ -28,6 +29,9 @@ def create_error_response(
         content=content,
         headers=headers,
     )
+
+
+    
 
 
 def unauthorized(

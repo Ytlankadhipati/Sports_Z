@@ -96,14 +96,14 @@ class _PrivacyFormState extends ConsumerState<_PrivacyForm> {
           Expanded(
             child: Text(
               title,
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: context.m4TextPrimary,
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
               ),
             ),
           ),
-          const Icon(Icons.chevron_right, color: Colors.white38),
+          Icon(Icons.chevron_right, color: context.m4TextMuted),
         ],
       ),
     );
@@ -121,13 +121,13 @@ class _PrivacyFormState extends ConsumerState<_PrivacyForm> {
             value: _value.discoverable,
             onChanged: (on) =>
                 setState(() => _value = _value.copyWith(discoverable: on)),
-            title: const Text(
+            title: Text(
               'Discoverable',
-              style: TextStyle(color: Colors.white),
+              style: TextStyle(color: context.m4TextPrimary),
             ),
-            subtitle: const Text(
+            subtitle: Text(
               'Let others find your profile in search.',
-              style: TextStyle(color: Colors.white54),
+              style: TextStyle(color: context.m4TextMuted),
             ),
           ),
         ),
@@ -136,10 +136,10 @@ class _PrivacyFormState extends ConsumerState<_PrivacyForm> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Who can contact you',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.m4TextPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -164,17 +164,17 @@ class _PrivacyFormState extends ConsumerState<_PrivacyForm> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Profile fields',
                 style: TextStyle(
-                  color: Colors.white,
+                  color: context.m4TextPrimary,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
+              Text(
                 'Turn a field off to hide it from everyone except you.',
-                style: TextStyle(color: Colors.white54),
+                style: TextStyle(color: context.m4TextMuted),
               ),
               for (final f in s.fields)
                 SwitchListTile(
@@ -185,7 +185,7 @@ class _PrivacyFormState extends ConsumerState<_PrivacyForm> {
                       : (visible) => _toggleField(f.field, visible),
                   title: Text(
                     fieldLabel(f.field),
-                    style: const TextStyle(color: Colors.white),
+                    style: TextStyle(color: context.m4TextPrimary),
                   ),
                 ),
             ],

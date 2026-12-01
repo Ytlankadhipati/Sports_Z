@@ -58,12 +58,16 @@ class AuthService {
   Future<String?> signUpWithEmail({
     required String email,
     required String password,
+    String? fullName,
   }) async {
     try {
       final credential = await _firebaseAuth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
+      if (fullName != null && fullName.trim().isNotEmpty) {
+        await credential.user?.updateDisplayName(fullName.trim());
+      }
       await credential.user?.sendEmailVerification();
       return null;
     } on FirebaseAuthException catch (e) {

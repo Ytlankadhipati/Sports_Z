@@ -8,15 +8,18 @@ class AppColors {
   // ---- 1. Primary Brand & Accent Colors ----
   static const Color gold = Color(0xFFBB8610);        // Primary Brand Gold: CTAs, active nav, highlights
   static const Color deepAccent = Color(0xFF5D4308);  // Deep Accent: Strong gold text, selected chip text
+  static const Color deepGold = deepAccent;
   static const Color lightGold = Color(0xFFFFF8E7);   // Light Gold: Selected card/chip tint, soft highlight
 
   // ---- 2. Light Neutrals (Primary UI Experience) ----
   static const Color background = Color(0xFFFFFFFF);         // Main Background
   static const Color secondaryBackground = Color(0xFFF8F8F8);// Secondary Background / Sections
+  static const Color backgroundSecondary = secondaryBackground;
   static const Color surface = Color(0xFFFFFFFF);            // Cards, inputs, dialogs
   static const Color textPrimary = Color(0xFF111111);        // Main headings, important text
   static const Color textSecondary = Color(0xFF5F6368);      // Secondary information
   static const Color textMuted = Color(0xFF8A8A8A);          // Placeholder, muted information
+  static const Color textDisabled = Color(0xFFBDBDBD);       // Disabled text
   static const Color border = Color(0xFFE5E5E5);             // Borders
   static const Color divider = Color(0xFFEEEEEE);            // Dividers
 
@@ -24,6 +27,7 @@ class AppColors {
   static const Color error = Color(0xFFD32F2F);              // Destructive / Error
   static const Color success = Color(0xFF2E7D32);            // Success
   static const Color warning = Color(0xFFED6C02);            // Warning
+  static const Color info = Color(0xFF1976D2);               // Info
 
   // ---- 4. Compatibility Aliases (for existing screens) ----
   static const Color ink = textPrimary;

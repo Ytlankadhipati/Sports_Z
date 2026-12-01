@@ -79,8 +79,8 @@ class _GrantDetailScreenState extends ConsumerState<GrantDetailScreen> {
                     children: [
                       Text(
                         g.counterpart.displayName,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: context.m4TextPrimary,
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                         ),
@@ -89,7 +89,7 @@ class _GrantDetailScreenState extends ConsumerState<GrantDetailScreen> {
                         g.iAmOwner
                             ? 'Asked to see your data'
                             : 'Shared with you',
-                        style: const TextStyle(color: Colors.white54),
+                        style: TextStyle(color: context.m4TextMuted),
                       ),
                     ],
                   ),
@@ -102,10 +102,10 @@ class _GrantDetailScreenState extends ConsumerState<GrantDetailScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Access to',
                   style: TextStyle(
-                    color: Colors.white,
+                    color: context.m4TextPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -117,8 +117,14 @@ class _GrantDetailScreenState extends ConsumerState<GrantDetailScreen> {
                     for (final scope in g.scopes)
                       Chip(
                         label: Text(scopeLabel(scope)),
-                        backgroundColor: Colors.white12,
-                        labelStyle: const TextStyle(color: Colors.white),
+                        backgroundColor: context.isLight
+                            ? AppColors.lightGold
+                            : Colors.white12,
+                        labelStyle: TextStyle(
+                          color: context.isLight
+                              ? AppColors.deepAccent
+                              : Colors.white,
+                        ),
                         side: BorderSide.none,
                       ),
                   ],
@@ -153,7 +159,7 @@ class _GrantDetailScreenState extends ConsumerState<GrantDetailScreen> {
                               'Request declined',
                             ),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: Colors.white70,
+                        foregroundColor: context.m4TextSecondary,
                         minimumSize: const Size.fromHeight(50),
                       ),
                       child: const Text('Decline'),
@@ -185,12 +191,12 @@ class _GrantDetailScreenState extends ConsumerState<GrantDetailScreen> {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(color: Colors.white54)),
+        Text(label, style: TextStyle(color: context.m4TextMuted)),
         Flexible(
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: context.m4TextPrimary),
           ),
         ),
       ],

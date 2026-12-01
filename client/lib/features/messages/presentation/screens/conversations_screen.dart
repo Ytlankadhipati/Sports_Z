@@ -64,13 +64,13 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
               controller: _search,
               textInputAction: TextInputAction.search,
               onSubmitted: _submit,
-              style: const TextStyle(color: Colors.white),
-              decoration: m4Input('Search messages').copyWith(
-                prefixIcon: const Icon(Icons.search, color: Colors.white54),
+              style: TextStyle(color: context.m4TextPrimary),
+              decoration: m4Input('Search messages', context: context).copyWith(
+                prefixIcon: Icon(Icons.search, color: context.m4TextMuted),
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
-                        icon: const Icon(Icons.close, color: Colors.white54),
+                        icon: Icon(Icons.close, color: context.m4TextMuted),
                         onPressed: _clear,
                       ),
               ),
@@ -125,25 +125,25 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: Colors.white,
+                          color: context.m4TextPrimary,
                           fontSize: 16,
                           fontWeight: unread ? FontWeight.w800 : FontWeight.w600,
                         ),
                       ),
                     ),
                     if (c.muted)
-                      const Padding(
-                        padding: EdgeInsets.only(left: 6),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 6),
                         child: Icon(
                           Icons.notifications_off,
                           size: 14,
-                          color: Colors.white38,
+                          color: context.m4TextMuted,
                         ),
                       ),
                     if (c.readOnly)
-                      const Padding(
-                        padding: EdgeInsets.only(left: 6),
-                        child: Icon(Icons.lock, size: 14, color: Colors.white38),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 6),
+                        child: Icon(Icons.lock, size: 14, color: context.m4TextMuted),
                       ),
                   ],
                 ),
@@ -153,7 +153,7 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: unread ? Colors.white : Colors.white54,
+                    color: unread ? context.m4TextPrimary : context.m4TextMuted,
                   ),
                 ),
               ],

@@ -3,11 +3,10 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 
 class AuthInterceptor extends Interceptor {
-  AuthInterceptor({Dio? dio, FirebaseAuth? firebaseAuth})
-    : _dio = dio,
-      _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
+  AuthInterceptor({this.dio, FirebaseAuth? firebaseAuth})
+    : _firebaseAuth = firebaseAuth ?? FirebaseAuth.instance;
 
-  final Dio? _dio;
+  final Dio? dio;
   final FirebaseAuth _firebaseAuth;
 
   @override
@@ -55,7 +54,7 @@ class AuthInterceptor extends Interceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final request = err.requestOptions;
-    final dio = _dio;
+    final dio = this.dio;
     final user = _firebaseAuth.currentUser;
     if (err.response?.statusCode != 401 ||
         request.extra['authRetried'] == true ||

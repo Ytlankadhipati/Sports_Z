@@ -224,15 +224,39 @@ class _OnboardingPage extends StatelessWidget {
       builder: (context, c) {
         final w = c.maxWidth;
         final h = c.maxHeight;
-        // BoxFit.cover jaisa scale, center aligned
-        final s = (w / _imgW) > (h / _imgH) ? w / _imgW : h / _imgH;
+        // Design me status bar sirf _cropTop px tha. Real status bar bada ho
+        // (iPhone Dynamic Island) to utna extra content neeche shift karo.
+        final topInset = MediaQuery.paddingOf(context).top;
+        final extra = (topInset - _cropTop * (w / _imgW))
+            .clamp(0.0, double.infinity)
+            .toDouble();
+        final ha = h - extra;
+        final s = (w / _imgW) > (ha / _imgH) ? w / _imgW : ha / _imgH;
         final dx = (w - _imgW * s) / 2;
-        final dy = (h - _imgH * s) / 2;
+        final dy = extra + (ha - _imgH * s) / 2;
         double X(double x) => dx + x * s;
         double Y(double y) => dy + (y - _cropTop) * s;
 
         final children = <Widget>[
-          Positioned.fill(child: Image.asset(spec.bg, fit: BoxFit.cover)),
+          // Upar ka gap image ke mirror se bharo (seamless dikhta hai)
+          if (dy > 0)
+            Positioned(
+              left: dx,
+              top: dy - _imgH * s,
+              width: _imgW * s,
+              height: _imgH * s,
+              child: Transform.flip(
+                flipY: true,
+                child: Image.asset(spec.bg, fit: BoxFit.fill),
+              ),
+            ),
+          Positioned(
+            left: dx,
+            top: dy,
+            width: _imgW * s,
+            height: _imgH * s,
+            child: Image.asset(spec.bg, fit: BoxFit.fill),
+          ),
         ];
 
         // Skip (design image me pehle se bana hai, sirf tap area)

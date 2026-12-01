@@ -75,15 +75,15 @@ class _ViewAsScreenState extends ConsumerState<ViewAsScreen> {
                           children: [
                             Text(
                               fieldLabel(key),
-                              style: const TextStyle(
-                                color: Colors.white54,
+                              style: TextStyle(
+                                color: context.m4TextMuted,
                                 fontSize: 12,
                               ),
                             ),
                             const SizedBox(height: 4),
                             Text(
                               _display(fields[key]),
-                              style: const TextStyle(color: Colors.white),
+                              style: TextStyle(color: context.m4TextPrimary),
                             ),
                           ],
                         ),

@@ -63,8 +63,12 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
           if (widget.targetUserId == null) ...[
             TextField(
               controller: _manualId,
-              style: const TextStyle(color: Colors.white),
-              decoration: m4Input('SportsZ ID', hint: 'Enter recipient SportsZ ID or user ID'),
+              style: TextStyle(color: context.m4TextPrimary),
+              decoration: m4Input(
+                'SportsZ ID',
+                hint: 'Enter recipient SportsZ ID or user ID',
+                context: context,
+              ),
             ),
             const SizedBox(height: 14),
           ],
@@ -72,8 +76,12 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
             controller: _note,
             maxLength: _maxNote,
             maxLines: 4,
-            style: const TextStyle(color: Colors.white),
-            decoration: m4Input('Add a note (optional)', hint: 'Say hello'),
+            style: TextStyle(color: context.m4TextPrimary),
+            decoration: m4Input(
+              'Add a note (optional)',
+              hint: 'Say hello',
+              context: context,
+            ),
           ),
           const SizedBox(height: 16),
           ElevatedButton(

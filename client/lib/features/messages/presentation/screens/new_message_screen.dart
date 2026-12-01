@@ -68,8 +68,12 @@ class _NewMessageScreenState extends ConsumerState<NewMessageScreen> {
           if (widget.recipientUserId == null) ...[
             TextField(
               controller: _manualId,
-              style: const TextStyle(color: Colors.white),
-              decoration: m4Input('Recipient SportsZ ID', hint: 'Enter recipient SportsZ ID or user ID'),
+              style: TextStyle(color: context.m4TextPrimary),
+              decoration: m4Input(
+                'Recipient SportsZ ID',
+                hint: 'Enter recipient SportsZ ID or user ID',
+                context: context,
+              ),
             ),
             const SizedBox(height: 14),
           ],
@@ -77,8 +81,12 @@ class _NewMessageScreenState extends ConsumerState<NewMessageScreen> {
             controller: _text,
             maxLength: _maxChars,
             maxLines: 5,
-            style: const TextStyle(color: Colors.white),
-            decoration: m4Input('Message', hint: 'Write your message'),
+            style: TextStyle(color: context.m4TextPrimary),
+            decoration: m4Input(
+              'Message',
+              hint: 'Write your message',
+              context: context,
+            ),
           ),
           const SizedBox(height: 16),
           ElevatedButton(
