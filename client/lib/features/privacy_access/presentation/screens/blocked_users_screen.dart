@@ -54,8 +54,8 @@ class BlockedUsersScreen extends ConsumerWidget {
                       Expanded(
                         child: Text(
                           c.counterpart.displayName,
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: context.m4TextPrimary,
                             fontWeight: FontWeight.w700,
                             fontSize: 16,
                           ),

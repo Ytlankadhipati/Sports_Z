@@ -185,15 +185,15 @@ class _CoachLinksScreenState extends ConsumerState<CoachLinksScreen> {
                   children: [
                     Text(
                       l.counterpart.displayName,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: context.m4TextPrimary,
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                       ),
                     ),
                     Text(
                       l.sportId,
-                      style: const TextStyle(color: Colors.white54),
+                      style: TextStyle(color: context.m4TextMuted),
                     ),
                   ],
                 ),
@@ -217,7 +217,7 @@ class _CoachLinksScreenState extends ConsumerState<CoachLinksScreen> {
                 OutlinedButton(
                   onPressed: () => _decide(l, approve: false),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white70,
+                    foregroundColor: context.m4TextSecondary,
                   ),
                   child: const Text('Decline'),
                 ),
@@ -225,11 +225,11 @@ class _CoachLinksScreenState extends ConsumerState<CoachLinksScreen> {
             ),
           ],
           if (l.isWaitingForOther)
-            const Padding(
-              padding: EdgeInsets.only(top: 8),
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
               child: Text(
                 'Waiting for them to respond',
-                style: TextStyle(color: Colors.white54),
+                style: TextStyle(color: context.m4TextMuted),
               ),
             ),
         ],

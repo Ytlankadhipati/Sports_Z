@@ -88,8 +88,8 @@ class _AccessGrantsScreenState extends ConsumerState<AccessGrantsScreen> {
               children: [
                 Text(
                   g.counterpart.displayName,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: context.m4TextPrimary,
                     fontWeight: FontWeight.w700,
                     fontSize: 16,
                   ),
@@ -99,7 +99,7 @@ class _AccessGrantsScreenState extends ConsumerState<AccessGrantsScreen> {
                   g.scopes.map(scopeLabel).join(', '),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(color: Colors.white54),
+                  style: TextStyle(color: context.m4TextMuted),
                 ),
               ],
             ),

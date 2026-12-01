@@ -45,8 +45,12 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
   @override
   void dispose() {
     _phoneCtrl.dispose();
-    for (final c in _otpCtrl) c.dispose();
-    for (final f in _otpFocus) f.dispose();
+    for (final c in _otpCtrl) {
+      c.dispose();
+    }
+    for (final f in _otpFocus) {
+      f.dispose();
+    }
     _timer?.cancel();
     super.dispose();
   }
@@ -163,7 +167,9 @@ class _PhoneLoginScreenState extends ConsumerState<PhoneLoginScreen> {
       _sent = false;
       _error = null;
       _verificationId = null;
-      for (final c in _otpCtrl) c.clear();
+      for (final c in _otpCtrl) {
+        c.clear();
+      }
     });
   }
 

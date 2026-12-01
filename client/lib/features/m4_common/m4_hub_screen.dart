@@ -18,6 +18,10 @@ class M4HubScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLight = Theme.of(context).brightness == Brightness.light;
+    final titleColor = isLight ? AppColors.textPrimary : Colors.white;
+    final codeColor = isLight ? AppColors.textSecondary : Colors.white38;
+
     Widget item(IconData icon, String title, String code, Widget screen) {
       return M4Card(
         onTap: () => Navigator.of(
@@ -30,14 +34,14 @@ class M4HubScreen extends StatelessWidget {
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(
-                  color: Colors.white,
+                style: TextStyle(
+                  color: titleColor,
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
                 ),
               ),
             ),
-            Text(code, style: const TextStyle(color: Colors.white38)),
+            Text(code, style: TextStyle(color: codeColor)),
           ],
         ),
       );

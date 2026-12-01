@@ -21,12 +21,15 @@ dependencies:
   google_sign_in: ^6.2.2
   share_plus: ^13.3.1
   qr_flutter: ^4.1.0
+  intl: ^0.20.3
+  google_fonts: ^9.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^6.0.0
+  firebase_core_platform_interface: ^6.0.3
 
 flutter:
   uses-material-design: true

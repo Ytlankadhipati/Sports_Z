@@ -54,7 +54,7 @@ class SzPageHeader extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           const Expanded(child: SportsZLogo(size: 14)),
-          if (trailing != null) trailing!,
+          ?trailing,
         ],
       ),
     );

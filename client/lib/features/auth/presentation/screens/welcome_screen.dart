@@ -113,7 +113,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                       height: 160,
                       child: AnimatedBuilder(
                         animation: _cardFloat,
-                        builder: (_, __) {
+                        builder: (context, _) {
                           final t = _cardFloat.value;
                           return Stack(
                             children: [

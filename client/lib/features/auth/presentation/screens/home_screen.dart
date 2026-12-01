@@ -17,6 +17,11 @@ import '../../../profile/presentation/controllers/profile_controller.dart';
 import '../../../profile/presentation/screens/my_profile_screen.dart';
 import '../../../profile/presentation/screens/edit_hub_screen.dart';
 import '../../../profile/presentation/screens/sportsz_id_screen.dart';
+import '../../../home/home_screen.dart';
+import '../../../media/presentation/media_gallery_screen.dart';
+import '../../../notifications/notifications_screen.dart';
+import '../../../performance/presentation/performance_screen.dart';
+import '../../../settings/settings_screen.dart';
 
 /// Athlete Dashboard (SportsZ Light Theme).
 class HomeScreen extends ConsumerStatefulWidget {
@@ -303,11 +308,51 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
           IconButton(
             icon: const Icon(
+              Icons.dashboard_customize_outlined,
+              color: AppColors.gold,
+              size: 22,
+            ),
+            tooltip: 'M2 Home (H01)',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const AthleteHomeScreen(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(
               Icons.notifications_none,
               color: AppColors.textPrimary,
               size: 24,
             ),
-            onPressed: () {},
+            tooltip: 'Notifications',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const NotificationsScreen(),
+                ),
+              );
+            },
+          ),
+          IconButton(
+            icon: const Icon(
+              Icons.settings_outlined,
+              color: AppColors.textPrimary,
+              size: 22,
+            ),
+            tooltip: 'Settings',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const SettingsScreen(),
+                ),
+              );
+            },
           ),
           IconButton(
             icon: const Icon(
@@ -811,8 +856,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         child: Row(
           children: [
             _navItem(0, Icons.home_outlined, 'Home'),
-            _navItem(1, Icons.bar_chart, 'Performance'),
-            _navItem(2, Icons.upload_outlined, 'Upload'),
+            _navItem(
+              1,
+              Icons.bar_chart,
+              'Performance',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const PerformanceScreen()),
+              ),
+            ),
+            _navItem(
+              2,
+              Icons.upload_outlined,
+              'Upload',
+              onTap: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const MediaGalleryScreen()),
+              ),
+            ),
             _navItem(3, Icons.person_outline, 'Profile', onTap: _openProfile),
           ],
         ),

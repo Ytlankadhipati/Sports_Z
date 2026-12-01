@@ -78,8 +78,8 @@ class _CoachLinkDetailScreenState extends ConsumerState<CoachLinkDetailScreen> {
                     children: [
                       Text(
                         l.counterpart.displayName,
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: context.m4TextPrimary,
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                         ),
@@ -88,7 +88,7 @@ class _CoachLinkDetailScreenState extends ConsumerState<CoachLinkDetailScreen> {
                         l.myRole == 'athlete'
                             ? 'Your coach'
                             : 'Athlete you coach',
-                        style: const TextStyle(color: Colors.white54),
+                        style: TextStyle(color: context.m4TextMuted),
                       ),
                     ],
                   ),
@@ -130,12 +130,12 @@ class _CoachLinkDetailScreenState extends ConsumerState<CoachLinkDetailScreen> {
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(color: Colors.white54)),
+        Text(label, style: TextStyle(color: context.m4TextMuted)),
         Flexible(
           child: Text(
             value,
             textAlign: TextAlign.end,
-            style: const TextStyle(color: Colors.white),
+            style: TextStyle(color: context.m4TextPrimary),
           ),
         ),
       ],

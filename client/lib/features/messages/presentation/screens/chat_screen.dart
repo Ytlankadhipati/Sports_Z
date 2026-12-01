@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sports_z/core/network/api_exception.dart';
+import 'package:sports_z/features/connections/presentation/controllers/connections_controller.dart';
 import 'package:sports_z/features/m4_common/m4_ui.dart';
 import 'package:sports_z/features/messages/data/models/conversation_item.dart';
 import 'package:sports_z/features/messages/data/models/message_item.dart';
@@ -209,6 +210,43 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
   }
 
+  Future<void> _blockUser() async {
+    final c = _conversation;
+    if (c == null) return;
+    final sure = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: Text('Block ${c.counterpart.displayName}?'),
+        content: const Text(
+          'They will not be able to find you, view your profile or message you.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Block', style: TextStyle(color: AppColors.error)),
+          ),
+        ],
+      ),
+    );
+    if (sure != true || !mounted) return;
+    final ok = await m4Run(
+      context,
+      () => ref
+          .read(connectionsRepositoryProvider)
+          .blockUser(c.counterpart.userId),
+      success: 'User blocked',
+    );
+    if (ok && mounted) {
+      ref.invalidate(conversationsProvider);
+      ref.invalidate(blockedUsersProvider);
+      _load();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = _conversation;
@@ -216,15 +254,22 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       title: c?.counterpart.displayName ?? 'Chat',
       actions: [
         IconButton(
-          icon: const Icon(Icons.refresh, color: Colors.white70),
+          icon: Icon(
+            Icons.refresh,
+            color: context.isLight ? AppColors.deepAccent : Colors.white70,
+          ),
           onPressed: _loading ? null : _load,
         ),
         if (c != null)
           PopupMenuButton<String>(
-            icon: const Icon(Icons.more_vert, color: Colors.white),
+            icon: Icon(
+              Icons.more_vert,
+              color: context.isLight ? AppColors.deepAccent : Colors.white,
+            ),
             onSelected: (value) {
               if (value == 'mute') _toggleMute();
               if (value == 'delete') _deleteForMe();
+              if (value == 'block') _blockUser();
             },
             itemBuilder: (_) => [
               PopupMenuItem(
@@ -232,6 +277,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 child: Text(c.muted ? 'Unmute' : 'Mute'),
               ),
               const PopupMenuItem(value: 'delete', child: Text('Delete')),
+              const PopupMenuItem(
+                value: 'block',
+                child: Text('Block user', style: TextStyle(color: AppColors.error)),
+              ),
             ],
           ),
       ],
@@ -291,15 +340,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   Widget _readOnlyBanner(ConversationItem c) => Container(
     width: double.infinity,
     padding: const EdgeInsets.all(16),
-    color: Colors.white.withValues(alpha: 0.06),
+    color: context.isLight
+        ? AppColors.warning.withValues(alpha: 0.12)
+        : Colors.white.withValues(alpha: 0.06),
     child: Row(
       children: [
-        const Icon(Icons.lock_outline, color: Colors.white54, size: 18),
+        Icon(
+          Icons.lock_outline,
+          color: context.isLight ? AppColors.warning : Colors.white54,
+          size: 18,
+        ),
         const SizedBox(width: 10),
         Expanded(
           child: Text(
             c.readOnlyText,
-            style: const TextStyle(color: Colors.white70),
+            style: TextStyle(color: context.m4TextSecondary),
           ),
         ),
       ],
@@ -319,8 +374,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               minLines: 1,
               maxLines: 5,
               maxLength: _maxChars,
-              style: const TextStyle(color: Colors.white),
-              decoration: m4Input('Message').copyWith(counterText: ''),
+              style: TextStyle(color: context.m4TextPrimary),
+              decoration: m4Input('Message', context: context).copyWith(counterText: ''),
             ),
           ),
           const SizedBox(width: 8),
@@ -353,14 +408,23 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           decoration: BoxDecoration(
             color: e.mine
                 ? AppColors.mustard700.withValues(alpha: sending ? 0.5 : 1)
-                : Colors.white.withValues(alpha: 0.1),
+                : (context.isLight ? AppColors.surface : Colors.white.withValues(alpha: 0.1)),
             borderRadius: BorderRadius.circular(16),
-            border: failed ? Border.all(color: AppColors.error) : null,
+            border: failed
+                ? Border.all(color: AppColors.error)
+                : (context.isLight && !e.mine ? Border.all(color: AppColors.border) : null),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              Text(e.text, style: const TextStyle(color: Colors.white)),
+              Text(
+                e.text,
+                style: TextStyle(
+                  color: e.mine
+                      ? Colors.white
+                      : (context.isLight ? AppColors.textPrimary : Colors.white),
+                ),
+              ),
               if (sending)
                 const Padding(
                   padding: EdgeInsets.only(top: 4),

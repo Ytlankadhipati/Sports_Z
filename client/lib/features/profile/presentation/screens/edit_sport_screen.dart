@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../shared/components/config_form_renderer.dart';
 import '../../../../shared/theme/app_theme.dart';
 import '../controllers/profile_controller.dart';
 import 'profile_edit_support.dart';
@@ -28,14 +29,17 @@ class EditSportScreen extends ConsumerStatefulWidget {
 
 class _EditSportScreenState extends ConsumerState<EditSportScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _rendererKey = GlobalKey<ConfigFormRendererState>();
   final _positions = TextEditingController();
   final _level = TextEditingController();
   List<Map<String, dynamic>> _catalog = [];
+  List<Map<String, dynamic>> _dynamicFields = [];
+  Map<String, dynamic> _dynamicInitialValues = {};
+  Map<String, dynamic> _dynamicValues = {};
   String? _sportId;
   String? _sportName;
   bool _loading = true;
   bool _saving = false;
-  bool _dynamicFieldsAvailable = false;
   String? _error;
 
   @override
@@ -80,19 +84,18 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
         selected = current.first;
         id = selected['sport_id']?.toString();
       }
+      List<Map<String, dynamic>> dynamicFields = [];
       if (id != null) {
         final configData =
             await (widget.loadConfig?.call(id) ??
                 ref
                     .read(profileControllerProvider.notifier)
                     .loadSportConfig(id));
-        final sport = configData['sport'];
-        final config = sport is Map ? sport['config'] : null;
-        _dynamicFieldsAvailable =
-            config is Map &&
-            config['fields'] is List &&
-            (config['fields'] as List).isNotEmpty;
+        dynamicFields = _extractFields(configData);
       }
+      final initialAttrs = selected?['attributes'] is Map
+          ? Map<String, dynamic>.from(selected!['attributes'] as Map)
+          : <String, dynamic>{};
       if (!mounted) return;
       setState(() {
         _catalog = catalog;
@@ -105,6 +108,9 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
             ? (selected!['positions'] as List).join(', ')
             : '';
         _level.text = selected?['level']?.toString() ?? '';
+        _dynamicFields = dynamicFields;
+        _dynamicInitialValues = initialAttrs;
+        _dynamicValues = Map<String, dynamic>.from(initialAttrs);
         _loading = false;
       });
     } catch (error) {
@@ -128,7 +134,9 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
       _sportName = _findById(_catalog, value)?['name']?.toString();
       _positions.clear();
       _level.clear();
-      _dynamicFieldsAvailable = false;
+      _dynamicFields = [];
+      _dynamicInitialValues = {};
+      _dynamicValues = {};
     });
     try {
       final data =
@@ -136,15 +144,8 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
               ref
                   .read(profileControllerProvider.notifier)
                   .loadSportConfig(value));
-      final sport = data['sport'];
-      final config = sport is Map ? sport['config'] : null;
       if (mounted) {
-        setState(
-          () => _dynamicFieldsAvailable =
-              config is Map &&
-              config['fields'] is List &&
-              (config['fields'] as List).isNotEmpty,
-        );
+        setState(() => _dynamicFields = _extractFields(data));
       }
     } catch (_) {
       /* The catalog remains usable if optional config is unavailable. */
@@ -152,7 +153,9 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
   }
 
   Future<void> _save() async {
-    if (_saving || !(_formKey.currentState?.validate() ?? false)) return;
+    final formValid = _formKey.currentState?.validate() ?? false;
+    final dynamicValid = _rendererKey.currentState?.validate() ?? true;
+    if (_saving || !formValid || !dynamicValid) return;
     final id = _sportId;
     if (id == null) {
       setState(() => _error = 'Choose a sport first.');
@@ -168,9 +171,11 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
           .map((e) => e.trim())
           .where((e) => e.isNotEmpty)
           .toList();
-      final payload = {
+      final payload = <String, dynamic>{
         'positions': positions,
         'level': _level.text.trim().isEmpty ? null : _level.text.trim(),
+        if (_dynamicFields.isNotEmpty)
+          'attributes': _rendererKey.currentState?.getValues() ?? _dynamicValues,
       };
       await (widget.saveSport?.call(id, payload) ??
           ref.read(profileControllerProvider.notifier).saveSport(id, payload));
@@ -268,36 +273,15 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
                               style: AppTypography.bodySmall,
                             ),
                           ),
-                        if (_dynamicFieldsAvailable)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 16),
-                            child: Container(
-                              padding: const EdgeInsets.all(12),
-                              decoration: BoxDecoration(
-                                color: AppColors.secondaryBackground,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  const Icon(
-                                    Icons.info_outline,
-                                    size: 18,
-                                    color: AppColors.textSecondary,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      'This sport has configured fields that are left unchanged because the shared M2 ConfigFormRenderer is not available in this client build.',
-                                      style: AppTypography.bodySmall.copyWith(
-                                        color: AppColors.textSecondary,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                        if (_dynamicFields.isNotEmpty) ...[
+                          const SizedBox(height: 16),
+                          ConfigFormRenderer(
+                            key: _rendererKey,
+                            fields: _dynamicFields,
+                            initialValues: _dynamicInitialValues,
+                            onChanged: (values) => _dynamicValues = values,
                           ),
+                        ],
                         if (_error != null)
                           Padding(
                             padding: const EdgeInsets.only(top: 12),
@@ -315,6 +299,14 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
             ),
     );
   }
+}
+
+List<Map<String, dynamic>> _extractFields(Map<String, dynamic> configData) {
+  final sport = configData['sport'];
+  final config = sport is Map ? sport['config'] : null;
+  final raw = config is Map ? config['fields'] : null;
+  if (raw is! List) return [];
+  return raw.whereType<Map>().map((e) => Map<String, dynamic>.from(e)).toList();
 }
 
 Map<String, dynamic>? _findById(List<Map<String, dynamic>> items, String? id) {

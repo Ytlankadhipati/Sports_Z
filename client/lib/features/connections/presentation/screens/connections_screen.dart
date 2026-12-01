@@ -151,8 +151,8 @@ class _ConnectionsScreenState extends ConsumerState<ConnectionsScreen> {
                   children: [
                     Text(
                       c.counterpart.displayName,
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: context.m4TextPrimary,
                         fontWeight: FontWeight.w700,
                         fontSize: 16,
                       ),
@@ -160,7 +160,7 @@ class _ConnectionsScreenState extends ConsumerState<ConnectionsScreen> {
                     if (c.counterpart.role != null)
                       Text(
                         c.counterpart.role!,
-                        style: const TextStyle(color: Colors.white54),
+                        style: TextStyle(color: context.m4TextMuted),
                       ),
                   ],
                 ),
@@ -170,7 +170,7 @@ class _ConnectionsScreenState extends ConsumerState<ConnectionsScreen> {
           ),
           if (c.note != null && c.note!.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(c.note!, style: const TextStyle(color: Colors.white70)),
+            Text(c.note!, style: TextStyle(color: context.m4TextSecondary)),
           ],
           const SizedBox(height: 10),
           Row(
@@ -188,7 +188,7 @@ class _ConnectionsScreenState extends ConsumerState<ConnectionsScreen> {
                 OutlinedButton(
                   onPressed: () => _respond(c, false),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: Colors.white70,
+                    foregroundColor: context.m4TextSecondary,
                   ),
                   child: const Text('Decline'),
                 ),

@@ -6,6 +6,13 @@ import 'package:sports_z/shared/theme/app_theme.dart';
 
 const m4Bottom = Color(0xFF120D02);
 
+extension M4ThemeContext on BuildContext {
+  bool get isLight => Theme.of(this).brightness == Brightness.light;
+  Color get m4TextPrimary => isLight ? AppColors.textPrimary : Colors.white;
+  Color get m4TextSecondary => isLight ? AppColors.textSecondary : Colors.white70;
+  Color get m4TextMuted => isLight ? AppColors.textMuted : Colors.white54;
+}
+
 /// Shared dark page shell for all M4 screens (same look as Saved).
 class M4Page extends StatelessWidget {
   const M4Page({
@@ -250,6 +257,7 @@ class M4Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isLight = context.isLight;
     return Padding(
       padding: const EdgeInsets.only(right: 8),
       child: ChoiceChip(
@@ -257,30 +265,39 @@ class M4Pill extends StatelessWidget {
         selected: selected,
         onSelected: (_) => onTap(),
         selectedColor: AppColors.gold,
-        backgroundColor: Colors.white12,
+        backgroundColor: isLight ? AppColors.surface : Colors.white12,
         labelStyle: TextStyle(
-          color: selected ? Colors.black : Colors.white70,
+          color: selected
+              ? (isLight ? AppColors.deepAccent : Colors.black)
+              : (isLight ? AppColors.textPrimary : Colors.white70),
           fontWeight: FontWeight.w600,
         ),
-        side: BorderSide.none,
+        side: isLight
+            ? BorderSide(
+                color: selected ? AppColors.gold : AppColors.border,
+              )
+            : BorderSide.none,
       ),
     );
   }
 }
 
-InputDecoration m4Input(String label, {String? hint}) => InputDecoration(
-  labelText: label,
-  hintText: hint,
-  labelStyle: const TextStyle(color: Colors.white60),
-  hintStyle: const TextStyle(color: Colors.white30),
-  filled: true,
-  fillColor: Colors.white.withValues(alpha: 0.07),
-  border: OutlineInputBorder(
-    borderRadius: BorderRadius.circular(12),
-    borderSide: BorderSide.none,
-  ),
-  counterStyle: const TextStyle(color: Colors.white38),
-);
+InputDecoration m4Input(String label, {String? hint, BuildContext? context}) {
+  final isLight = context != null ? context.isLight : true;
+  return InputDecoration(
+    labelText: label,
+    hintText: hint,
+    labelStyle: TextStyle(color: isLight ? AppColors.textSecondary : Colors.white60),
+    hintStyle: TextStyle(color: isLight ? AppColors.textMuted : Colors.white30),
+    filled: true,
+    fillColor: isLight ? AppColors.surface : Colors.white.withValues(alpha: 0.07),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(12),
+      borderSide: BorderSide(color: isLight ? AppColors.border : Colors.transparent),
+    ),
+    counterStyle: TextStyle(color: isLight ? AppColors.textMuted : Colors.white38),
+  );
+}
 
 ButtonStyle m4PrimaryButton() => ElevatedButton.styleFrom(
   backgroundColor: AppColors.gold,
