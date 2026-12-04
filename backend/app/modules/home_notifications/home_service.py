@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from app.core.authz.viewer_context import build_viewer_context
-from app.modules.identity.profile_repository import ProfileRepository
+from app.modules.identity.profile_service import ProfileService
 
 from app.modules.events import service as events_service
 from app.modules.opportunities import service as opportunities_service
@@ -43,20 +43,12 @@ def _verification_status(value):
 
 
 def _profile(user_id: str, current_user: dict):
-    repo = ProfileRepository()
-    profile = repo.get_by_user_id(user_id)
-    sportsz = repo.get_sportsz_id(user_id)
-
-    if not profile:
-        return None
-
-    if isinstance(sportsz, dict):
-        sportsz = sportsz.get("sportsz_id")
+    profile = ProfileService().get_my_profile(user_id)
 
     return {
-        "display_name": profile.get("full_name") or "",
-        "photo_url": profile.get("photo_url"),
-        "sportsz_id": sportsz,
+        "display_name": profile.full_name or "",
+        "photo_url": profile.photo_url,
+        "sportsz_id": profile.sportsz_id,
         "verification_status": _verification_status(
             current_user.get("verification_status")
         ),

@@ -57,3 +57,7 @@ def count_unread(user_id: str) -> int:
     return notifications_collection.count_documents(
         {"user_id": user_id, "read": {"$ne": True}}
     )
+
+
+def insert_notification(document: dict) -> None:
+    notifications_collection.insert_one(document)

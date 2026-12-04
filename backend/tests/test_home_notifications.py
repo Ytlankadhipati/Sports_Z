@@ -8,6 +8,12 @@ from app.modules.home_notifications import service
 
 
 class FakeNotificationsRepository:
+
+    def insert_notification(self, document):
+        row = {"_id": ObjectId(), **document}
+        self.rows.append(row)
+        return row
+
     def __init__(self):
         self.rows = []
         self.read_calls = []
@@ -161,3 +167,24 @@ def test_build_notification_creates_unread_notification():
     assert result["read"] is False
     assert result["public_id"]
     assert isinstance(result["created_at"], datetime)
+
+def test_notification_service_emit_persists_notification():
+    from app.core.notify import NotificationService
+
+    fake = FakeNotificationsRepository()
+    emitter = NotificationService(repository=fake)
+
+    result = emitter.emit(
+        user_id="athlete-a",
+        title="New event",
+        body="An event is available",
+        notification_type="event",
+        deep_link="/events/evt-1",
+    )
+
+    assert result["user_id"] == "athlete-a"
+    assert result["title"] == "New event"
+    assert result["type"] == "event"
+    assert result["read"] is False
+    assert len(fake.rows) == 1
+    assert fake.rows[0]["public_id"] == result["public_id"]

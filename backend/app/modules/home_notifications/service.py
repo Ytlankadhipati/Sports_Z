@@ -1,11 +1,10 @@
 from datetime import datetime, timezone
-from uuid import uuid4
 
 from bson import ObjectId
 from fastapi import HTTPException, status
 
+from app.core.notify.service import build_notification_document
 from app.modules.home_notifications import repository
-
 
 def _serialize(item: dict) -> dict:
     created_at = item.get("created_at") or datetime.now(timezone.utc)
@@ -66,14 +65,10 @@ def build_notification(
     notification_type: str = "general",
     deep_link: str | None = None,
 ) -> dict:
-    """Build a notification document for future M2-owned notification producers."""
-    return {
-        "public_id": str(uuid4()),
-        "user_id": user_id,
-        "type": notification_type,
-        "title": title,
-        "body": body,
-        "deep_link": deep_link,
-        "read": False,
-        "created_at": datetime.now(timezone.utc),
-    }
+    return build_notification_document(
+        user_id=user_id,
+        title=title,
+        body=body,
+        notification_type=notification_type,
+        deep_link=deep_link,
+    )
