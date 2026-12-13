@@ -35,11 +35,9 @@ def _date_key(value):
 
 
 def _verification_status(value):
-    allowed = {
-        "pending", "in_review", "verified",
-        "rejected", "needs_info", "revoked",
-    }
-    return value if value in allowed else "pending"
+    if isinstance(value, str) and value.strip():
+        return value
+    return None
 
 
 def _profile(user_id: str, current_user: dict):
@@ -95,21 +93,25 @@ def _upcoming(user_id: str):
             "kind": "event",
             "title": event.get("title", ""),
             "starts_at": _iso(event.get("starts_at")),
+            "deadline": None,
             "location": event.get("location"),
         })
 
     for opportunity in opportunities:
-        # M3 exposes an application deadline, not a start date.
-        # The Home card uses starts_at as its date field.
         items.append({
             "id": opportunity.get("public_id"),
             "kind": "opportunity",
             "title": opportunity.get("title", ""),
-            "starts_at": _iso(opportunity.get("deadline")),
+            "starts_at": None,
+            "deadline": _iso(opportunity.get("deadline")),
             "location": opportunity.get("location"),
         })
 
-    items.sort(key=lambda item: _date_key(item["starts_at"]))
+    items.sort(
+        key=lambda item: _date_key(
+            item["starts_at"] or item["deadline"]
+        )
+    )
     return items[:3]
 
 
