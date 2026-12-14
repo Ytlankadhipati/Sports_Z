@@ -8,9 +8,9 @@ import 'package:sports_z/features/saved/presentation/controllers/saved_controlle
 import 'package:sports_z/shared/theme/app_theme.dart';
 
 const _bgTop = AppColors.mustard900;
-const _bgBottom = Color(0xFF120D02);
-const _okColor = Color(0xFF5CD68A);
-const _badColor = Color(0xFFFF8A80);
+const _bgBottom = AppColors.darkWarmBottom;
+const _okColor = AppColors.statusOkBright;
+const _badColor = AppColors.statusErrorBright;
 
 /// OP02: Opportunity detail.
 /// [preview] list se aaya hua summary hai, taaki detail load hone tak

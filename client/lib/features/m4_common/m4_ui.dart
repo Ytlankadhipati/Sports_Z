@@ -4,7 +4,7 @@ import 'package:sports_z/core/network/api_exception.dart';
 import 'package:sports_z/features/m4_common/counterpart.dart';
 import 'package:sports_z/shared/theme/app_theme.dart';
 
-const m4Bottom = Color(0xFF120D02);
+const m4Bottom = AppColors.darkWarmBottom;
 
 extension M4ThemeContext on BuildContext {
   bool get isLight => Theme.of(this).brightness == Brightness.light;

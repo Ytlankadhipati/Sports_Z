@@ -127,7 +127,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                                   child: Container(
                                     height: 150,
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFFE8D7AA),
+                                      color: AppColors.goldTintBorder,
                                       borderRadius: BorderRadius.circular(18),
                                     ),
                                   ),
@@ -264,7 +264,7 @@ class _CredentialCard extends StatelessWidget {
       height: 140,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF111111),
+        color: AppColors.darkBackground,
         borderRadius: BorderRadius.circular(18),
         boxShadow: [
           BoxShadow(
@@ -343,7 +343,7 @@ class _CredentialCard extends StatelessWidget {
               const Text(
                 'SZ-4K7M-91Q2-7',
                 style: TextStyle(
-                  color: Color(0xFFCCCCCC),
+                  color: AppColors.lightMutedBorder,
                   fontSize: 9,
                   letterSpacing: 1.2,
                 ),
@@ -356,7 +356,7 @@ class _CredentialCard extends StatelessWidget {
                     width: 20,
                     height: 20,
                     decoration: const BoxDecoration(
-                      color: Color(0xFF2E7D32),
+                      color: AppColors.success,
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -369,7 +369,7 @@ class _CredentialCard extends StatelessWidget {
                   const Text(
                     'Verified',
                     style: TextStyle(
-                      color: Color(0xFF91D096),
+                      color: AppColors.successLight,
                       fontSize: 9,
                       fontWeight: FontWeight.w600,
                     ),

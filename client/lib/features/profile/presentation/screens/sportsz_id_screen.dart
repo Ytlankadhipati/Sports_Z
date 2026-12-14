@@ -365,11 +365,11 @@ class _DigitalIdCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
-      color: const Color(0xFF111111),
+      color: AppColors.darkBackground,
       borderRadius: BorderRadius.circular(28),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x30000000),
+          color: AppColors.shadowDark,
           blurRadius: 28,
           offset: Offset(0, 16),
         ),

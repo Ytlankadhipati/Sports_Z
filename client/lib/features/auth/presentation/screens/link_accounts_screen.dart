@@ -89,7 +89,7 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
               title: 'Google',
               subtitle: _authService.currentUser?.email ?? 'Connect your Google account',
               icon: Icons.g_mobiledata,
-              iconColor: const Color(0xFFEA4335),
+              iconColor: AppColors.googleRed,
               isLinked: _isLinked('google.com'),
               onLink: _handleLinkGoogle,
             ),
@@ -184,9 +184,9 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE8F5E9),
+                          color: AppColors.successBg,
                           borderRadius: BorderRadius.circular(6),
-                          border: Border.all(color: const Color(0xFF81C784)),
+                          border: Border.all(color: AppColors.successBorder),
                         ),
                         child: const Text(
                           'LINKED',
@@ -194,7 +194,7 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
                             fontFamily: AppTypography.fontFamily,
                             fontSize: 10,
                             fontWeight: FontWeight.w700,
-                            color: Color(0xFF2E7D32),
+                            color: AppColors.success,
                           ),
                         ),
                       ),
