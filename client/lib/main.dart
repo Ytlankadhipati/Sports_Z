@@ -19,6 +19,7 @@ import 'features/notifications/routes.dart';
 import 'features/opportunities/presentation/screens/opportunities_screen.dart';
 import 'features/performance/presentation/performance_screen.dart';
 import 'features/profile/presentation/screens/sportsz_id_screen.dart';
+import 'features/saved/presentation/screens/saved_screen.dart';
 import 'features/settings/routes.dart';
 import 'features/verification/presentation/verification_screen.dart';
 import 'shared/theme/app_theme.dart';
@@ -69,6 +70,7 @@ class MyApp extends ConsumerWidget {
         '/messages': (_) => const ConversationsScreen(),
         '/events': (_) => const EventsScreen(),
         '/opportunities': (_) => const OpportunitiesScreen(),
+        '/saved': (_) => const SavedScreen(),
         '/settings/account': (_) => const AccountScreen(),
       },
       home: const SplashScreen(),
