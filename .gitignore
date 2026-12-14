@@ -52,6 +52,11 @@ client/build/
 # Local environment and machine-specific files
 client/.env
 android/local.properties
+backend/.env
+backend/secrets/
+backend/var/
+client/ios/Runner/GoogleService-Info.plist
+*.make
 
 # Android generated files and crash logs
 android/.gradle/
