@@ -3,31 +3,32 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sports_z/features/profile/presentation/screens/public_id_screen.dart';
 
 void main() {
-  testWidgets('PublicIdScreen renders public fields and hides photo when null', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: PublicIdScreen(
-          sportszId: 'SZ-PH4Z-R6FF',
-          loader: (_) async => {
-            'sportsz_id': 'SZ-PH4Z-R6FF',
-            'full_name': 'Ayush Awasthi G',
-            'photo_url': null,
-            'primary_sport': 'Football',
-            'playing_role': 'Striker',
-          },
+  testWidgets(
+    'PublicIdScreen renders public fields and hides photo when null',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PublicIdScreen(
+            sportszId: 'SZ-PH4Z-R6FF',
+            loader: (_) async => {
+              'sportsz_id': 'SZ-PH4Z-R6FF',
+              'full_name': 'Ayush Awasthi G',
+              'photo_url': null,
+              'primary_sport': 'Football',
+              'playing_role': 'Striker',
+            },
+          ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Ayush Awasthi G'), findsOneWidget);
-    expect(find.text('SZ-PH4Z-R6FF'), findsOneWidget);
-    expect(find.text('Football'), findsOneWidget);
-    expect(find.text('Striker'), findsOneWidget);
-    expect(find.byIcon(Icons.person), findsOneWidget);
-  });
+      expect(find.text('Ayush Awasthi G'), findsOneWidget);
+      expect(find.text('SZ-PH4Z-R6FF'), findsOneWidget);
+      expect(find.text('Football'), findsOneWidget);
+      expect(find.text('Striker'), findsOneWidget);
+      expect(find.byIcon(Icons.person), findsOneWidget);
+    },
+  );
 
   testWidgets('PublicIdScreen shows error state and Retry reloads', (
     tester,

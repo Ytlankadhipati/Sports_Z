@@ -10,11 +10,7 @@ typedef AthleteViewerLoader = Future<Map<String, dynamic>> Function(String id);
 /// E04 — Athlete Profile (Viewer) via `GET /v1/athletes/{sportsz_id}`.
 /// Renders only the fields projected by the server.
 class AthleteViewerScreen extends StatefulWidget {
-  const AthleteViewerScreen({
-    super.key,
-    required this.sportszId,
-    this.loader,
-  });
+  const AthleteViewerScreen({super.key, required this.sportszId, this.loader});
 
   final String sportszId;
   final AthleteViewerLoader? loader;
@@ -40,16 +36,17 @@ class _AthleteViewerScreenState extends State<AthleteViewerScreen> {
       _error = null;
     });
     try {
-      final raw = await (widget.loader?.call(widget.sportszId) ??
-          DioClient.instance.dio
-              .get<Map<String, dynamic>>(
-                '/athletes/${Uri.encodeComponent(widget.sportszId)}',
-              )
-              .then(
-                (r) => Map<String, dynamic>.from(
-                  r.data?['data'] as Map? ?? const {},
-                ),
-              ));
+      final raw =
+          await (widget.loader?.call(widget.sportszId) ??
+              DioClient.instance.dio
+                  .get<Map<String, dynamic>>(
+                    '/athletes/${Uri.encodeComponent(widget.sportszId)}',
+                  )
+                  .then(
+                    (r) => Map<String, dynamic>.from(
+                      r.data?['data'] as Map? ?? const {},
+                    ),
+                  ));
       if (!mounted) return;
       setState(() {
         _profile = raw;

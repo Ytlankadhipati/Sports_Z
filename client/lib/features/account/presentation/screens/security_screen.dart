@@ -110,7 +110,10 @@ class _SecurityBody extends StatelessWidget {
           child: Column(
             children: [
               ListTile(
-                leading: const Icon(Icons.email_outlined, color: AppColors.gold),
+                leading: const Icon(
+                  Icons.email_outlined,
+                  color: AppColors.gold,
+                ),
                 title: const Text('Email & Password'),
                 subtitle: Text(emailMasked ?? 'Not linked'),
                 trailing: Text(
@@ -125,7 +128,10 @@ class _SecurityBody extends StatelessWidget {
               ),
               const Divider(height: 1, color: AppColors.divider),
               ListTile(
-                leading: const Icon(Icons.phone_outlined, color: AppColors.gold),
+                leading: const Icon(
+                  Icons.phone_outlined,
+                  color: AppColors.gold,
+                ),
                 title: const Text('Phone verification'),
                 subtitle: Text(phoneMasked ?? 'Not linked'),
                 trailing: Text(
@@ -184,7 +190,9 @@ class _SecurityBody extends StatelessWidget {
               ListTile(
                 leading: const Icon(Icons.lock_reset, color: AppColors.gold),
                 title: const Text('Reset password'),
-                subtitle: const Text('Send a password reset link to your email'),
+                subtitle: const Text(
+                  'Send a password reset link to your email',
+                ),
                 trailing: const Icon(
                   Icons.arrow_forward_ios,
                   size: 14,

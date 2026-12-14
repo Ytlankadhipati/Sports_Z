@@ -148,9 +148,7 @@ void main() {
     expect(find.text('Ravi Kumar'), findsOneWidget);
   });
 
-  testWidgets('ST02 Security row opens ST03 SecurityScreen', (
-    tester,
-  ) async {
+  testWidgets('ST02 Security row opens ST03 SecurityScreen', (tester) async {
     await tester.pumpWidget(
       _app(_FakeAccountRepository(() async => _account())),
     );

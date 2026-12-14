@@ -35,16 +35,17 @@ class _PublicIdScreenState extends State<PublicIdScreen> {
       _error = null;
     });
     try {
-      final raw = await (widget.loader?.call(widget.sportszId) ??
-          DioClient.instance.dio
-              .get<Map<String, dynamic>>(
-                '/id/${Uri.encodeComponent(widget.sportszId)}',
-              )
-              .then(
-                (r) => Map<String, dynamic>.from(
-                  r.data?['data'] as Map? ?? const {},
-                ),
-              ));
+      final raw =
+          await (widget.loader?.call(widget.sportszId) ??
+              DioClient.instance.dio
+                  .get<Map<String, dynamic>>(
+                    '/id/${Uri.encodeComponent(widget.sportszId)}',
+                  )
+                  .then(
+                    (r) => Map<String, dynamic>.from(
+                      r.data?['data'] as Map? ?? const {},
+                    ),
+                  ));
       if (!mounted) return;
       setState(() {
         _data = raw;
