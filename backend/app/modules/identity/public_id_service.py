@@ -57,10 +57,14 @@ class PublicIdService:
             if str(item).strip()
         ]
 
+        privacy = profile.get("privacy") or {}
+        overrides = privacy.get("field_overrides") or {}
+        show_photo = overrides.get("photo", True) is not False
+
         return PublicIdData(
             sportsz_id=sportsz_id,
             full_name=profile.get("full_name"),
-            photo_url=profile.get("photo_url"),
+            photo_url=profile.get("photo_url") if show_photo else None,
             primary_sport=sport_name,
             playing_role=" \u00b7 ".join(positions) or None,
         )
