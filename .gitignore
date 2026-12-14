@@ -57,6 +57,9 @@ backend/secrets/
 backend/var/
 client/ios/Runner/GoogleService-Info.plist
 *.make
+client/devtools_options.yaml
+client/ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+client/ios/Runner.xcworkspace/xcshareddata/swiftpm/
 
 # Android generated files and crash logs
 android/.gradle/
