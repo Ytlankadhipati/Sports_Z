@@ -211,7 +211,14 @@ class _EmailLoginScreenState extends ConsumerState<EmailLoginScreen> {
                       ],
                       Center(
                         child: TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const RecoveryScreen(),
+                              ),
+                            );
+                          },
                           style: TextButton.styleFrom(
                             foregroundColor: AppColors.textSecondary,
                             textStyle: const TextStyle(

@@ -81,9 +81,22 @@ class _DesignPreviewScreenState extends State<DesignPreviewScreen> {
                 trailing: Switch(value: _toggle, onChanged: (v) => setState(() => _toggle = v)),
               ),
               const Divider(),
-              SettingsRow(icon: Icons.lock_outline, title: 'Security', onTap: () {}),
+              SettingsRow(
+                icon: Icons.lock_outline,
+                title: 'Security',
+                onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Design preview only')),
+                ),
+              ),
               const Divider(),
-              SettingsRow(icon: Icons.delete_outline, title: 'Delete account', destructive: true, onTap: () {}),
+              SettingsRow(
+                icon: Icons.delete_outline,
+                title: 'Delete account',
+                destructive: true,
+                onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Design preview only')),
+                ),
+              ),
             ]),
           ),
         ],

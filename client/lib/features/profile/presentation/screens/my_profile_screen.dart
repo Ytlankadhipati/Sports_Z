@@ -1910,7 +1910,11 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen>
                   color: AppColors.textPrimary,
                   size: 22,
                 ),
-                onPressed: () {}, // TODO: overflow menu
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('More profile options coming soon'),
+                  ),
+                ),
               ),
             ],
           ),
