@@ -59,9 +59,18 @@ class MyApp extends ConsumerWidget {
         ...homeRoutes,
         ...notificationsRoutes,
         ...settingsRoutes,
-        '/performance': (_) => const PerformanceScreen(),
-        '/achievements': (_) => const AchievementsScreen(),
-        '/media': (_) => const MediaGalleryScreen(),
+        '/performance': (ctx) => PerformanceScreen(
+          openAddOnStart:
+              ModalRoute.of(ctx)?.settings.arguments == '/performance/new',
+        ),
+        '/achievements': (ctx) => AchievementsScreen(
+          openAddOnStart:
+              ModalRoute.of(ctx)?.settings.arguments == '/achievements/new',
+        ),
+        '/media': (ctx) => MediaGalleryScreen(
+          openAddOnStart:
+              ModalRoute.of(ctx)?.settings.arguments == '/media/upload',
+        ),
         '/documents': (_) => const DocumentsScreen(),
         '/verification': (_) => const VerificationScreen(),
         '/sportsz-id': (_) => const SportsZIdScreen(),
