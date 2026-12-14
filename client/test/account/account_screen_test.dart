@@ -155,6 +155,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Security'));
     await tester.tap(find.text('Security'));
     await tester.pumpAndSettle();
 
