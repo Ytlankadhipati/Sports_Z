@@ -269,3 +269,19 @@ screen_note:
   description: >
     Client-only share sheet using data from GET /v1/me/sportsz-id (I01).
     The shared link or QR points to the public page GET /v1/id/{sportsz_id}.
+
+---
+# ------------------------------------------------------------
+# CONTRACT 6 — GET /v1/athletes/{sportsz_id}   (E04 Athlete Profile Viewer)
+# ------------------------------------------------------------
+contract:
+  method: GET
+  endpoint: /v1/athletes/{sportsz_id}
+  auth: Bearer <Firebase ID Token>
+  authorization: Authenticated viewer (PROJ via authorize() + project())
+  owner: M1 (Identity, Profile & Account)
+  screen_id: E04
+
+description: >
+  Returns the target athlete's profile projected strictly through M4's
+  authorize() + project(). Blocked or non-discoverable profiles return 404.

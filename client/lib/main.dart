@@ -19,6 +19,7 @@ import 'features/messages/presentation/screens/conversations_screen.dart';
 import 'features/notifications/routes.dart';
 import 'features/opportunities/presentation/screens/opportunities_screen.dart';
 import 'features/performance/presentation/performance_screen.dart';
+import 'features/profile/presentation/screens/athlete_viewer_screen.dart';
 import 'features/profile/presentation/screens/sportsz_id_screen.dart';
 import 'features/saved/presentation/screens/saved_screen.dart';
 import 'features/settings/routes.dart';
@@ -75,6 +76,10 @@ class MyApp extends ConsumerWidget {
         '/documents': (_) => const DocumentsScreen(),
         '/verification': (_) => const VerificationScreen(),
         '/sportsz-id': (_) => const SportsZIdScreen(),
+        '/athletes/view': (ctx) {
+          final id = ModalRoute.of(ctx)?.settings.arguments?.toString() ?? '';
+          return AthleteViewerScreen(sportszId: id);
+        },
         '/coach-links': (_) => const M4HubScreen(),
         '/connections': (_) => const M4HubScreen(),
         '/messages': (_) => const ConversationsScreen(),
