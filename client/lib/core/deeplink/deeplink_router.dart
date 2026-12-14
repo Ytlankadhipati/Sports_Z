@@ -27,7 +27,12 @@ class DeeplinkRouter {
     '/applications': '/opportunities',
     '/notifications': '/notifications',
     '/settings/account': '/settings/account',
+    '/settings/security': '/settings/security',
+    '/settings/communication': '/settings/communication',
+    '/settings/data': '/settings/data',
+    '/settings/delete-account': '/settings/delete-account',
     '/settings/notifications': '/notifications',
+    '/help': '/help',
     '/settings': '/settings',
   };
 
