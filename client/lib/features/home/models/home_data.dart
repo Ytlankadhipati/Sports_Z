@@ -15,12 +15,13 @@ class HomeProfile {
   });
 
   factory HomeProfile.fromJson(Map<String, dynamic> j) => HomeProfile(
-        displayName: j['display_name'] as String? ?? 'Athlete',
-        photoUrl: j['photo_url'] as String?,
-        sportszId: j['sportsz_id'] as String? ?? '',
-        verification:
-            VerificationStateX.fromApi(j['verification_status'] as String?),
-      );
+    displayName: j['display_name'] as String? ?? 'Athlete',
+    photoUrl: j['photo_url'] as String?,
+    sportszId: j['sportsz_id'] as String? ?? '',
+    verification: VerificationStateX.fromApi(
+      j['verification_status'] as String?,
+    ),
+  );
 }
 
 class HomePerformanceItem {
@@ -48,8 +49,9 @@ class HomePerformanceItem {
       metric: j['metric'] as String? ?? '',
       value: v,
       recordedAt: DateTime.tryParse(j['recorded_at'] ?? ''),
-      verification:
-          VerificationStateX.fromApi(j['verification_status'] as String?),
+      verification: VerificationStateX.fromApi(
+        j['verification_status'] as String?,
+      ),
     );
   }
 }
@@ -69,12 +71,12 @@ class HomeUpcomingItem {
   });
 
   factory HomeUpcomingItem.fromJson(Map<String, dynamic> j) => HomeUpcomingItem(
-        id: j['id'] as String,
-        isEvent: (j['kind'] as String?) != 'opportunity',
-        title: j['title'] as String? ?? '',
-        startsAt: DateTime.tryParse(j['starts_at'] ?? ''),
-        location: j['location'] as String?,
-      );
+    id: j['id'] as String,
+    isEvent: (j['kind'] as String?) != 'opportunity',
+    title: j['title'] as String? ?? '',
+    startsAt: DateTime.tryParse(j['starts_at'] ?? ''),
+    location: j['location'] as String?,
+  );
 }
 
 class HomeData {

@@ -67,7 +67,11 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
           ),
         ),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.textPrimary, size: 18),
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: AppColors.textPrimary,
+            size: 18,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -87,7 +91,9 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
             const SizedBox(height: 24),
             _buildProviderCard(
               title: 'Google',
-              subtitle: _authService.currentUser?.email ?? 'Connect your Google account',
+              subtitle:
+                  _authService.currentUser?.email ??
+                  'Connect your Google account',
               icon: Icons.g_mobiledata,
               iconColor: AppColors.googleRed,
               isLinked: _isLinked('google.com'),
@@ -96,20 +102,27 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
             const SizedBox(height: 14),
             _buildProviderCard(
               title: 'Phone Number',
-              subtitle: _authService.currentUser?.phoneNumber ?? 'Link phone for SMS OTP verification',
+              subtitle:
+                  _authService.currentUser?.phoneNumber ??
+                  'Link phone for SMS OTP verification',
               icon: Icons.phone_android,
               iconColor: AppColors.gold,
               isLinked: _isLinked('phone'),
               onLink: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Phone linking is handled via OTP verification.')),
+                  const SnackBar(
+                    content: Text(
+                      'Phone linking is handled via OTP verification.',
+                    ),
+                  ),
                 );
               },
             ),
             const SizedBox(height: 14),
             _buildProviderCard(
               title: 'Email & Password',
-              subtitle: _authService.currentUser?.email ?? 'Standard email login',
+              subtitle:
+                  _authService.currentUser?.email ?? 'Standard email login',
               icon: Icons.email_outlined,
               iconColor: AppColors.deepAccent,
               isLinked: _isLinked('password'),
@@ -117,7 +130,9 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
             ),
             if (_isLoading) ...[
               const SizedBox(height: 32),
-              const Center(child: CircularProgressIndicator(color: AppColors.gold)),
+              const Center(
+                child: CircularProgressIndicator(color: AppColors.gold),
+              ),
             ],
           ],
         ),
@@ -158,7 +173,9 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: isLinked ? AppColors.lightGold : AppColors.secondaryBackground,
+              color: isLinked
+                  ? AppColors.lightGold
+                  : AppColors.secondaryBackground,
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: iconColor, size: 26),
@@ -182,7 +199,10 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
                     const SizedBox(width: 8),
                     if (isLinked)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 7,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.successBg,
                           borderRadius: BorderRadius.circular(6),
@@ -221,8 +241,13 @@ class _LinkAccountsScreenState extends State<LinkAccountsScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.gold,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
                 minimumSize: Size.zero,
                 elevation: 0,
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
+
 import '../../core/deeplink/deeplink_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -25,10 +26,12 @@ class NotificationsScreen extends ConsumerWidget {
         title: const Text('Notifications'),
         actions: [
           if ((async.valueOrNull?.unread ?? 0) > 0)
-            AppButton('Mark all read',
-                variant: AppButtonVariant.tertiary,
-                expand: false,
-                onPressed: controller.markAllRead),
+            AppButton(
+              'Mark all read',
+              variant: AppButtonVariant.tertiary,
+              expand: false,
+              onPressed: controller.markAllRead,
+            ),
         ],
       ),
       body: async.when(
@@ -55,7 +58,8 @@ class NotificationsScreen extends ConsumerWidget {
               child: ListView.separated(
                 padding: const EdgeInsets.all(AppSpacing.l),
                 itemCount: s.items.length,
-                separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.m),
+                separatorBuilder: (_, _) =>
+                    const SizedBox(height: AppSpacing.m),
                 itemBuilder: (context, i) {
                   final n = s.items[i];
                   return _NotificationTile(
@@ -85,29 +89,44 @@ class _NotificationTile extends StatelessWidget {
     return AppCard(
       onTap: onTap,
       color: item.read ? AppColors.surface : AppColors.lightGold,
-      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Icon(Icons.notifications_outlined,
-            size: 24, color: item.read ? AppColors.textMuted : AppColors.gold),
-        const SizedBox(width: AppSpacing.m),
-        Expanded(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(item.title,
-                style: item.read ? AppText.labelLarge : AppText.h4),
-            if (item.body.isNotEmpty) ...[
-              const SizedBox(height: AppSpacing.xs),
-              Text(item.body, style: AppText.bodySmall),
-            ],
-            const SizedBox(height: AppSpacing.s),
-            Text(DateFormat('d MMM, h:mm a').format(item.createdAt.toLocal()),
-                style: AppText.labelSmall.copyWith(color: AppColors.textMuted)),
-          ]),
-        ),
-        if (!item.read)
-          const Padding(
-            padding: EdgeInsets.only(left: AppSpacing.s, top: 6),
-            child: CircleAvatar(radius: 4, backgroundColor: AppColors.gold),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.notifications_outlined,
+            size: 24,
+            color: item.read ? AppColors.textMuted : AppColors.gold,
           ),
-      ]),
+          const SizedBox(width: AppSpacing.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  item.title,
+                  style: item.read ? AppText.labelLarge : AppText.h4,
+                ),
+                if (item.body.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  Text(item.body, style: AppText.bodySmall),
+                ],
+                const SizedBox(height: AppSpacing.s),
+                Text(
+                  DateFormat('d MMM, h:mm a').format(item.createdAt.toLocal()),
+                  style: AppText.labelSmall.copyWith(
+                    color: AppColors.textMuted,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (!item.read)
+            const Padding(
+              padding: EdgeInsets.only(left: AppSpacing.s, top: 6),
+              child: CircleAvatar(radius: 4, backgroundColor: AppColors.gold),
+            ),
+        ],
+      ),
     );
   }
 }

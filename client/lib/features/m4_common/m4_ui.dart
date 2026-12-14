@@ -9,7 +9,8 @@ const m4Bottom = AppColors.darkWarmBottom;
 extension M4ThemeContext on BuildContext {
   bool get isLight => Theme.of(this).brightness == Brightness.light;
   Color get m4TextPrimary => isLight ? AppColors.textPrimary : Colors.white;
-  Color get m4TextSecondary => isLight ? AppColors.textSecondary : Colors.white70;
+  Color get m4TextSecondary =>
+      isLight ? AppColors.textSecondary : Colors.white70;
   Color get m4TextMuted => isLight ? AppColors.textMuted : Colors.white54;
 }
 
@@ -137,7 +138,11 @@ class M4Message extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, color: isLight ? AppColors.textMuted : Colors.white38, size: 44),
+            Icon(
+              icon,
+              color: isLight ? AppColors.textMuted : Colors.white38,
+              size: 44,
+            ),
             const SizedBox(height: 12),
             Text(
               text,
@@ -176,7 +181,9 @@ class M4Card extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Material(
-        color: isLight ? AppColors.surface : Colors.white.withValues(alpha: 0.06),
+        color: isLight
+            ? AppColors.surface
+            : Colors.white.withValues(alpha: 0.06),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: isLight
@@ -204,7 +211,9 @@ class M4Avatar extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundColor: AppColors.mustard700,
-      backgroundImage: (url != null && url.isNotEmpty) ? NetworkImage(url) : null,
+      backgroundImage: (url != null && url.isNotEmpty)
+          ? NetworkImage(url)
+          : null,
       child: (url == null || url.isEmpty)
           ? Text(
               who.initials,
@@ -238,7 +247,11 @@ class M4StatusChip extends StatelessWidget {
       ),
       child: Text(
         status,
-        style: TextStyle(color: color, fontSize: 12, fontWeight: FontWeight.w700),
+        style: TextStyle(
+          color: color,
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
@@ -273,9 +286,7 @@ class M4Pill extends StatelessWidget {
           fontWeight: FontWeight.w600,
         ),
         side: isLight
-            ? BorderSide(
-                color: selected ? AppColors.gold : AppColors.border,
-              )
+            ? BorderSide(color: selected ? AppColors.gold : AppColors.border)
             : BorderSide.none,
       ),
     );
@@ -287,15 +298,23 @@ InputDecoration m4Input(String label, {String? hint, BuildContext? context}) {
   return InputDecoration(
     labelText: label,
     hintText: hint,
-    labelStyle: TextStyle(color: isLight ? AppColors.textSecondary : Colors.white60),
+    labelStyle: TextStyle(
+      color: isLight ? AppColors.textSecondary : Colors.white60,
+    ),
     hintStyle: TextStyle(color: isLight ? AppColors.textMuted : Colors.white30),
     filled: true,
-    fillColor: isLight ? AppColors.surface : Colors.white.withValues(alpha: 0.07),
+    fillColor: isLight
+        ? AppColors.surface
+        : Colors.white.withValues(alpha: 0.07),
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide(color: isLight ? AppColors.border : Colors.transparent),
+      borderSide: BorderSide(
+        color: isLight ? AppColors.border : Colors.transparent,
+      ),
     ),
-    counterStyle: TextStyle(color: isLight ? AppColors.textMuted : Colors.white38),
+    counterStyle: TextStyle(
+      color: isLight ? AppColors.textMuted : Colors.white38,
+    ),
   );
 }
 

@@ -175,7 +175,8 @@ class _EditSportScreenState extends ConsumerState<EditSportScreen> {
         'positions': positions,
         'level': _level.text.trim().isEmpty ? null : _level.text.trim(),
         if (_dynamicFields.isNotEmpty)
-          'attributes': _rendererKey.currentState?.getValues() ?? _dynamicValues,
+          'attributes':
+              _rendererKey.currentState?.getValues() ?? _dynamicValues,
       };
       await (widget.saveSport?.call(id, payload) ??
           ref.read(profileControllerProvider.notifier).saveSport(id, payload));

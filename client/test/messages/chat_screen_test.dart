@@ -14,7 +14,7 @@ import 'package:sports_z/features/messages/presentation/screens/chat_screen.dart
 /// M03 chat states: loading, error, empty, sending, failed (retry), read-only.
 class _FakeMessagesRepository extends MessagesRepository {
   _FakeMessagesRepository({required this.pageHandler, this.sendHandler})
-      : super(Dio());
+    : super(Dio());
 
   Future<MessagePage> Function() pageHandler;
   Future<MessageItem> Function(String text)? sendHandler;
@@ -63,8 +63,8 @@ Widget _app(_FakeMessagesRepository repository) => ProviderScope(
 
 void main() {
   testWidgets('M03 shows a spinner while the conversation loads', (
-      tester,
-      ) async {
+    tester,
+  ) async {
     final pending = Completer<MessagePage>();
     await tester.pumpWidget(
       _app(_FakeMessagesRepository(pageHandler: () => pending.future)),
@@ -89,8 +89,8 @@ void main() {
   });
 
   testWidgets('M03 shows messages from both sides, newest at the bottom', (
-      tester,
-      ) async {
+    tester,
+  ) async {
     final repository = _FakeMessagesRepository(
       pageHandler: () async => _page(
         messages: [
@@ -160,8 +160,8 @@ void main() {
   });
 
   testWidgets('M03 failed message can be retried by tapping it', (
-      tester,
-      ) async {
+    tester,
+  ) async {
     var shouldFail = true;
     final repository = _FakeMessagesRepository(
       pageHandler: () async => _page(),
@@ -181,9 +181,8 @@ void main() {
     expect(find.text('Are you free?'), findsOneWidget);
 
     // The error snackbar must not cover the bubble we are about to tap.
-    ScaffoldMessenger.of(
-      tester.element(find.byType(Scaffold).first),
-    ).hideCurrentSnackBar();
+    ScaffoldMessenger.of(tester.element(find.byType(Scaffold).first))
+        .hideCurrentSnackBar();
     await tester.pumpAndSettle();
 
     shouldFail = false;
@@ -211,8 +210,8 @@ void main() {
   });
 
   testWidgets('M03 read-only conversation hides the composer and says why', (
-      tester,
-      ) async {
+    tester,
+  ) async {
     final repository = _FakeMessagesRepository(
       pageHandler: () async => _page(
         messages: [_message('m1', 'Earlier message')],
@@ -235,8 +234,8 @@ void main() {
   });
 
   testWidgets('M03 blocked conversation shows the neutral message', (
-      tester,
-      ) async {
+    tester,
+  ) async {
     final repository = _FakeMessagesRepository(
       pageHandler: () async => _page(readOnly: true, reason: 'blocked'),
     );

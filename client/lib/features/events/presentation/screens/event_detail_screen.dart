@@ -213,11 +213,8 @@ class _EventBookmarkState extends ConsumerState<_EventBookmark> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _optimisticValue = previous);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(apiErrorText(error)),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(apiErrorText(error))));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -284,9 +281,7 @@ class EventRegistrationConfirmScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final action = ref.watch(eventRegistrationActionProvider);
     final isLoading = action.isLoading;
-    final error = action.hasError
-        ? apiErrorText(action.error!)
-        : null;
+    final error = action.hasError ? apiErrorText(action.error!) : null;
 
     return Scaffold(
       backgroundColor: _detailBottom,

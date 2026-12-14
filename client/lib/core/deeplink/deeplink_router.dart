@@ -48,9 +48,8 @@ class DeeplinkRouter {
         return;
       }
     }
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Screen coming soon ($link)')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('Screen coming soon ($link)')));
   }
 
   static Future<void> _handleLogout(BuildContext context) async {

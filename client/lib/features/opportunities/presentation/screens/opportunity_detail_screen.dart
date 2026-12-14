@@ -86,10 +86,7 @@ class OpportunityDetailScreen extends ConsumerWidget {
       if (detail.isLoading) {
         return const Center(child: CircularProgressIndicator());
       }
-      return _ErrorBox(
-        message: apiErrorText(detail.error!),
-        onRetry: reload,
-      );
+      return _ErrorBox(message: apiErrorText(detail.error!), onRetry: reload);
     }
 
     return RefreshIndicator(
@@ -208,11 +205,8 @@ class _OpportunityBookmarkState extends ConsumerState<_OpportunityBookmark> {
     } catch (error) {
       if (!mounted) return;
       setState(() => _optimisticValue = previous);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(apiErrorText(error)),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(apiErrorText(error))));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

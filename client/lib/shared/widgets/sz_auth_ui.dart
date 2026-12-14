@@ -28,8 +28,11 @@ class SzPageHeader extends StatelessWidget {
         children: [
           if (onBack != null)
             IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new,
-                  size: 18, color: AppColors.textPrimary),
+              icon: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 18,
+                color: AppColors.textPrimary,
+              ),
               onPressed: onBack,
             ),
           Container(
@@ -171,7 +174,10 @@ class SzTextField extends StatelessWidget {
         suffixIcon: trailing,
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 13, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 13,
+          vertical: 16,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: AppColors.border),
@@ -206,7 +212,10 @@ class SzStickyFooter extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.fromLTRB(
-        16, 10, 16, 10 + MediaQuery.of(context).padding.bottom,
+        16,
+        10,
+        16,
+        10 + MediaQuery.of(context).padding.bottom,
       ),
       decoration: BoxDecoration(
         color: Colors.white,
@@ -248,7 +257,9 @@ class SzGoldButton extends StatelessWidget {
           backgroundColor: AppColors.gold,
           foregroundColor: Colors.white,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           textStyle: const TextStyle(
             fontFamily: AppTypography.fontFamily,
             fontSize: 14,
@@ -260,7 +271,9 @@ class SzGoldButton extends StatelessWidget {
                 width: 20,
                 height: 20,
                 child: CircularProgressIndicator(
-                    strokeWidth: 2, color: Colors.white),
+                  strokeWidth: 2,
+                  color: Colors.white,
+                ),
               )
             : Text(label),
       ),

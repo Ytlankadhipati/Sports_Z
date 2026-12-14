@@ -122,7 +122,8 @@ class _ConnectionsScreenState extends ConsumerState<ConnectionsScreen> {
                   );
                 }
                 return RefreshIndicator(
-                  onRefresh: () async => ref.refresh(connectionsProvider.future),
+                  onRefresh: () async =>
+                      ref.refresh(connectionsProvider.future),
                   child: ListView.builder(
                     itemCount: shown.length,
                     itemBuilder: (_, i) => _tile(shown[i]),

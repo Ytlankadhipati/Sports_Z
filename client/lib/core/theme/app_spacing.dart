@@ -26,6 +26,5 @@ class AppRadius {
 
   static BorderRadius get mediumAll => BorderRadius.circular(medium);
   static BorderRadius get cardAll => BorderRadius.circular(card);
-  static const sheetTop =
-      BorderRadius.vertical(top: Radius.circular(large));
+  static const sheetTop = BorderRadius.vertical(top: Radius.circular(large));
 }

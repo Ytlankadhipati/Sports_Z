@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import 'notifications_screen.dart';
 
 const notificationsRoutePath = '/notifications';

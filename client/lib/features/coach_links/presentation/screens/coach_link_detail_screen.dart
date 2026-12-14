@@ -24,9 +24,7 @@ class _CoachLinkDetailScreenState extends ConsumerState<CoachLinkDetailScreen> {
     final sure = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(
-          _link.isActive ? 'End this link?' : 'Cancel this request?',
-        ),
+        title: Text(_link.isActive ? 'End this link?' : 'Cancel this request?'),
         content: Text(
           _link.isActive
               ? '${_link.counterpart.displayName} will immediately lose the '

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+
 import '../../../core/network/dio_client.dart';
 
 /// M5 API adapter. All requests use the shared authenticated Dio client.

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
@@ -26,8 +27,9 @@ class AppButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final disabled = onPressed == null || loading;
-    final shape =
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.medium));
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.medium),
+    );
     const size = Size(0, 50);
 
     late final Color fg;
@@ -66,14 +68,18 @@ class AppButton extends StatelessWidget {
       case AppButtonVariant.tertiary:
         fg = AppColors.gold;
         style = TextButton.styleFrom(
-            foregroundColor: fg, minimumSize: const Size(0, 44), shape: shape);
+          foregroundColor: fg,
+          minimumSize: const Size(0, 44),
+          shape: shape,
+        );
     }
 
     final child = loading
         ? SizedBox(
             height: 20,
             width: 20,
-            child: CircularProgressIndicator(strokeWidth: 2, color: fg))
+            child: CircularProgressIndicator(strokeWidth: 2, color: fg),
+          )
         : Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
@@ -83,21 +89,34 @@ class AppButton extends StatelessWidget {
                 const SizedBox(width: AppSpacing.s),
               ],
               Flexible(
-                  child: Text(label,
-                      style: AppText.button.copyWith(color: disabled ? AppColors.textMuted : fg),
-                      overflow: TextOverflow.ellipsis)),
+                child: Text(
+                  label,
+                  style: AppText.button.copyWith(
+                    color: disabled ? AppColors.textMuted : fg,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
             ],
           );
 
     final Widget button = switch (variant) {
       AppButtonVariant.primary ||
-      AppButtonVariant.destructive =>
-        ElevatedButton(
-            onPressed: disabled ? null : onPressed, style: style, child: child),
+      AppButtonVariant.destructive => ElevatedButton(
+        onPressed: disabled ? null : onPressed,
+        style: style,
+        child: child,
+      ),
       AppButtonVariant.secondary => OutlinedButton(
-          onPressed: disabled ? null : onPressed, style: style, child: child),
+        onPressed: disabled ? null : onPressed,
+        style: style,
+        child: child,
+      ),
       AppButtonVariant.tertiary => TextButton(
-          onPressed: disabled ? null : onPressed, style: style, child: child),
+        onPressed: disabled ? null : onPressed,
+        style: style,
+        child: child,
+      ),
     };
 
     return expand ? SizedBox(width: double.infinity, child: button) : button;

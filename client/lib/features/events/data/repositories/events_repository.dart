@@ -14,11 +14,7 @@ class EventsRepository {
   }) async {
     final response = await _dio.get<Object?>(
       '/events',
-      queryParameters: {
-        'status': status,
-        'limit': limit,
-        'cursor': ?cursor,
-      },
+      queryParameters: {'status': status, 'limit': limit, 'cursor': ?cursor},
     );
     final body = response.data;
     if (body is! Map || body['data'] is! List) {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/network/api_exception.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -12,18 +13,18 @@ class LoadingView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView.separated(
-        physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(AppSpacing.l),
-        itemCount: items,
-        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.m),
-        itemBuilder: (_, _) => Container(
-          height: 72,
-          decoration: BoxDecoration(
-            color: AppColors.backgroundSecondary,
-            borderRadius: AppRadius.cardAll,
-          ),
-        ),
-      );
+    physics: const NeverScrollableScrollPhysics(),
+    padding: const EdgeInsets.all(AppSpacing.l),
+    itemCount: items,
+    separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.m),
+    itemBuilder: (_, _) => Container(
+      height: 72,
+      decoration: BoxDecoration(
+        color: AppColors.backgroundSecondary,
+        borderRadius: AppRadius.cardAll,
+      ),
+    ),
+  );
 }
 
 class _CenteredMessage extends StatelessWidget {
@@ -45,21 +46,24 @@ class _CenteredMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xxl),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 48, color: iconColor),
-            const SizedBox(height: AppSpacing.l),
-            Text(title, style: AppText.h3, textAlign: TextAlign.center),
-            const SizedBox(height: AppSpacing.s),
-            Text(message, style: AppText.bodySmall, textAlign: TextAlign.center),
-            if (actionLabel != null && onAction != null) ...[
-              const SizedBox(height: AppSpacing.xxl),
-              AppButton(actionLabel!, onPressed: onAction, expand: false),
-            ],
-          ]),
-        ),
-      );
+    child: Padding(
+      padding: const EdgeInsets.all(AppSpacing.xxl),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 48, color: iconColor),
+          const SizedBox(height: AppSpacing.l),
+          Text(title, style: AppText.h3, textAlign: TextAlign.center),
+          const SizedBox(height: AppSpacing.s),
+          Text(message, style: AppText.bodySmall, textAlign: TextAlign.center),
+          if (actionLabel != null && onAction != null) ...[
+            const SizedBox(height: AppSpacing.xxl),
+            AppButton(actionLabel!, onPressed: onAction, expand: false),
+          ],
+        ],
+      ),
+    ),
+  );
 }
 
 class EmptyView extends StatelessWidget {
@@ -79,13 +83,13 @@ class EmptyView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _CenteredMessage(
-        icon: icon,
-        iconColor: AppColors.textMuted,
-        title: title,
-        message: message,
-        actionLabel: actionLabel,
-        onAction: onAction,
-      );
+    icon: icon,
+    iconColor: AppColors.textMuted,
+    title: title,
+    message: message,
+    actionLabel: actionLabel,
+    onAction: onAction,
+  );
 }
 
 /// Never shows technical errors (no "500 Internal Server Error").
@@ -110,11 +114,11 @@ class ErrorView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _CenteredMessage(
-        icon: Icons.error_outline,
-        iconColor: AppColors.error,
-        title: 'Something went wrong',
-        message: _message,
-        actionLabel: onRetry == null ? null : 'Try again',
-        onAction: onRetry,
-      );
+    icon: Icons.error_outline,
+    iconColor: AppColors.error,
+    title: 'Something went wrong',
+    message: _message,
+    actionLabel: onRetry == null ? null : 'Try again',
+    onAction: onRetry,
+  );
 }

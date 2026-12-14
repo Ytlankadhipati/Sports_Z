@@ -29,7 +29,8 @@ class BlockedUsersScreen extends ConsumerWidget {
     final blocked = ref.watch(blockedUsersProvider);
     return M4Page(
       title: 'Blocked users',
-      subtitle: 'Blocked people cannot find you, view your profile or message you.',
+      subtitle:
+          'Blocked people cannot find you, view your profile or message you.',
       child: m4Async<List<ConnectionItem>>(
         blocked,
         onRetry: () => ref.invalidate(blockedUsersProvider),

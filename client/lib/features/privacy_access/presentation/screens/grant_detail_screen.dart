@@ -144,7 +144,10 @@ class _GrantDetailScreenState extends ConsumerState<GrantDetailScreen> {
                     child: ElevatedButton(
                       onPressed: _busy
                           ? null
-                          : () => _run(() => repo.approve(g.id), 'Access granted'),
+                          : () => _run(
+                              () => repo.approve(g.id),
+                              'Access granted',
+                            ),
                       style: m4PrimaryButton(),
                       child: const Text('Grant access'),
                     ),

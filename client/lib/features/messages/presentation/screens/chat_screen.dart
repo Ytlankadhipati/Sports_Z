@@ -227,7 +227,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Block', style: TextStyle(color: AppColors.error)),
+            child: const Text(
+              'Block',
+              style: TextStyle(color: AppColors.error),
+            ),
           ),
         ],
       ),
@@ -279,7 +282,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               const PopupMenuItem(value: 'delete', child: Text('Delete')),
               const PopupMenuItem(
                 value: 'block',
-                child: Text('Block user', style: TextStyle(color: AppColors.error)),
+                child: Text(
+                  'Block user',
+                  style: TextStyle(color: AppColors.error),
+                ),
               ),
             ],
           ),
@@ -375,7 +381,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               maxLines: 5,
               maxLength: _maxChars,
               style: TextStyle(color: context.m4TextPrimary),
-              decoration: m4Input('Message', context: context).copyWith(counterText: ''),
+              decoration: m4Input(
+                'Message',
+                context: context,
+              ).copyWith(counterText: ''),
             ),
           ),
           const SizedBox(width: 8),
@@ -408,11 +417,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           decoration: BoxDecoration(
             color: e.mine
                 ? AppColors.mustard700.withValues(alpha: sending ? 0.5 : 1)
-                : (context.isLight ? AppColors.surface : Colors.white.withValues(alpha: 0.1)),
+                : (context.isLight
+                      ? AppColors.surface
+                      : Colors.white.withValues(alpha: 0.1)),
             borderRadius: BorderRadius.circular(16),
             border: failed
                 ? Border.all(color: AppColors.error)
-                : (context.isLight && !e.mine ? Border.all(color: AppColors.border) : null),
+                : (context.isLight && !e.mine
+                      ? Border.all(color: AppColors.border)
+                      : null),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -422,7 +435,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                 style: TextStyle(
                   color: e.mine
                       ? Colors.white
-                      : (context.isLight ? AppColors.textPrimary : Colors.white),
+                      : (context.isLight
+                            ? AppColors.textPrimary
+                            : Colors.white),
                 ),
               ),
               if (sending)

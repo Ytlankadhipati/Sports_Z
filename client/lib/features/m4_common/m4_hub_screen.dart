@@ -24,9 +24,9 @@ class M4HubScreen extends StatelessWidget {
 
     Widget item(IconData icon, String title, String code, Widget screen) {
       return M4Card(
-        onTap: () => Navigator.of(
-          context,
-        ).push(MaterialPageRoute<void>(builder: (_) => screen)),
+        onTap: () =>
+            Navigator.of(context)
+                .push(MaterialPageRoute<void>(builder: (_) => screen)),
         child: Row(
           children: [
             Icon(icon, color: AppColors.gold),
@@ -52,13 +52,48 @@ class M4HubScreen extends StatelessWidget {
       child: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
-          item(Icons.chat_bubble_outline, 'Messages', 'M01–M05', const ConversationsScreen()),
-          item(Icons.people_outline, 'Connections', 'C01–C02', const ConnectionsScreen()),
-          item(Icons.sports, 'Coach links', 'L01–L02', const CoachLinksScreen()),
-          item(Icons.lock_outline, 'Privacy', 'PR01', const PrivacyCenterScreen()),
-          item(Icons.key_outlined, 'Access grants', 'PR06–07', const AccessGrantsScreen()),
-          item(Icons.visibility_outlined, 'View as', 'PR08', const ViewAsScreen()),
-          item(Icons.block, 'Blocked users', 'PR09', const BlockedUsersScreen()),
+          item(
+            Icons.chat_bubble_outline,
+            'Messages',
+            'M01–M05',
+            const ConversationsScreen(),
+          ),
+          item(
+            Icons.people_outline,
+            'Connections',
+            'C01–C02',
+            const ConnectionsScreen(),
+          ),
+          item(
+            Icons.sports,
+            'Coach links',
+            'L01–L02',
+            const CoachLinksScreen(),
+          ),
+          item(
+            Icons.lock_outline,
+            'Privacy',
+            'PR01',
+            const PrivacyCenterScreen(),
+          ),
+          item(
+            Icons.key_outlined,
+            'Access grants',
+            'PR06–07',
+            const AccessGrantsScreen(),
+          ),
+          item(
+            Icons.visibility_outlined,
+            'View as',
+            'PR08',
+            const ViewAsScreen(),
+          ),
+          item(
+            Icons.block,
+            'Blocked users',
+            'PR09',
+            const BlockedUsersScreen(),
+          ),
         ],
       ),
     );

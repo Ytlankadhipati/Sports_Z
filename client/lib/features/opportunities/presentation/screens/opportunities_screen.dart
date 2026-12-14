@@ -36,10 +36,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
     ref.read(opportunitiesControllerProvider.notifier).load(status: 'open');
     _scroll.addListener(() {
       if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 200) {
-        ref.read(opportunitiesControllerProvider.notifier).loadMore(
-          status: 'open',
-          type: ref.read(opportunityTypeProvider),
-        );
+        ref
+            .read(opportunitiesControllerProvider.notifier)
+            .loadMore(status: 'open', type: ref.read(opportunityTypeProvider));
       }
     });
   }
@@ -52,10 +51,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
 
   void _setType(String? type) {
     ref.read(opportunityTypeProvider.notifier).select(type);
-    ref.read(opportunitiesControllerProvider.notifier).load(
-      status: 'open',
-      type: type,
-    );
+    ref
+        .read(opportunitiesControllerProvider.notifier)
+        .load(status: 'open', type: type);
   }
 
   void _openDetail(Opportunity item) {
@@ -133,8 +131,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () =>
-                    ref.read(opportunitiesControllerProvider.notifier).refresh(
+                onPressed: () => ref
+                    .read(opportunitiesControllerProvider.notifier)
+                    .refresh(
                       status: 'open',
                       type: ref.read(opportunityTypeProvider),
                     ),
@@ -149,10 +148,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
     if (data.items.isEmpty) {
       return RefreshIndicator(
         color: AppColors.gold,
-        onRefresh: () => ref.read(opportunitiesControllerProvider.notifier).refresh(
-          status: 'open',
-          type: ref.read(opportunityTypeProvider),
-        ),
+        onRefresh: () => ref
+            .read(opportunitiesControllerProvider.notifier)
+            .refresh(status: 'open', type: ref.read(opportunityTypeProvider)),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           children: const [
@@ -170,10 +168,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
     return RefreshIndicator(
       color: AppColors.gold,
       backgroundColor: AppColors.mustard800,
-      onRefresh: () => ref.read(opportunitiesControllerProvider.notifier).refresh(
-        status: 'open',
-        type: ref.read(opportunityTypeProvider),
-      ),
+      onRefresh: () => ref
+          .read(opportunitiesControllerProvider.notifier)
+          .refresh(status: 'open', type: ref.read(opportunityTypeProvider)),
       child: ListView.separated(
         controller: _scroll,
         physics: const AlwaysScrollableScrollPhysics(),

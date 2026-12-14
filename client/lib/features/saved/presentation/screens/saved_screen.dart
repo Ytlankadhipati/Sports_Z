@@ -202,11 +202,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           .setSaved(item.type, item.targetId, false);
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(apiErrorText(error)),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(apiErrorText(error))));
     }
   }
 

@@ -20,10 +20,7 @@ class CoachLinksRepository {
   ) async {
     final response = await _dio.post<Object?>(
       '/coach-links',
-      data: {
-        'counterpart_user_id': counterpartUserId,
-        'sport_id': sportId,
-      },
+      data: {'counterpart_user_id': counterpartUserId, 'sport_id': sportId},
     );
     return CoachLinkItem.fromJson(dataMap(response));
   }

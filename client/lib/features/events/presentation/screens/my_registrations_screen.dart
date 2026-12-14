@@ -286,6 +286,5 @@ class _ErrorPanel extends StatelessWidget {
   );
 }
 
-String _message(Object? error) => error == null
-    ? 'Something went wrong.'
-    : apiErrorText(error);
+String _message(Object? error) =>
+    error == null ? 'Something went wrong.' : apiErrorText(error);

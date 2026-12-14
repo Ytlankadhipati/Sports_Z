@@ -127,7 +127,9 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                         style: TextStyle(
                           color: context.m4TextPrimary,
                           fontSize: 16,
-                          fontWeight: unread ? FontWeight.w800 : FontWeight.w600,
+                          fontWeight: unread
+                              ? FontWeight.w800
+                              : FontWeight.w600,
                         ),
                       ),
                     ),
@@ -143,7 +145,11 @@ class _ConversationsScreenState extends ConsumerState<ConversationsScreen> {
                     if (c.readOnly)
                       Padding(
                         padding: const EdgeInsets.only(left: 6),
-                        child: Icon(Icons.lock, size: 14, color: context.m4TextMuted),
+                        child: Icon(
+                          Icons.lock,
+                          size: 14,
+                          color: context.m4TextMuted,
+                        ),
                       ),
                   ],
                 ),

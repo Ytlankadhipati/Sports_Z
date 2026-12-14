@@ -175,7 +175,9 @@ class MyRegistrationsController extends AsyncNotifier<MyRegistrationsState> {
 
   Future<void> loadMore() async {
     final current = state.asData?.value;
-    if (current == null || current.isLoadingMore || current.nextCursor == null) {
+    if (current == null ||
+        current.isLoadingMore ||
+        current.nextCursor == null) {
       return;
     }
     state = AsyncData(current.withLoadingMore(true));

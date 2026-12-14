@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/network/dio_client.dart';
 import 'models/notification_item.dart';
 
@@ -37,8 +38,7 @@ class NotificationsRepository {
   Future<void> markRead(String id) =>
       _dio.patch<void>('/me/notifications/$id/read');
 
-  Future<void> markAllRead() =>
-      _dio.patch<void>('/me/notifications/read-all');
+  Future<void> markAllRead() => _dio.patch<void>('/me/notifications/read-all');
 }
 
 final notificationsRepositoryProvider = Provider(

@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'package:sports_z/shared/theme/app_theme.dart';
 import 'package:sports_z/shared/widgets/sportsz_logo.dart';
+
 import 'auth_chooser_screen.dart';
 
 // ─────────────────────────────────────────────────────────────
@@ -39,7 +40,9 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       duration: const Duration(seconds: 3),
     )..repeat(reverse: true);
     _cardFloat = CurvedAnimation(
-        parent: _cardController, curve: Curves.easeInOut);
+      parent: _cardController,
+      curve: Curves.easeInOut,
+    );
   }
 
   @override
@@ -56,10 +59,10 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       PageRouteBuilder(
         pageBuilder: (context, animation, _) => const AuthChooserScreen(),
         transitionsBuilder: (context, animation, _, child) => SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(1, 0),
-            end: Offset.zero,
-          ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+          position: Tween<Offset>(begin: const Offset(1, 0), end: Offset.zero)
+              .animate(
+                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
+              ),
           child: child,
         ),
         transitionDuration: const Duration(milliseconds: 350),
@@ -282,11 +285,7 @@ class _CredentialCard extends StatelessWidget {
             top: -8,
             child: Transform.rotate(
               angle: 0.42,
-              child: Container(
-                width: 16,
-                height: 120,
-                color: AppColors.gold,
-              ),
+              child: Container(width: 16, height: 120, color: AppColors.gold),
             ),
           ),
           // Content

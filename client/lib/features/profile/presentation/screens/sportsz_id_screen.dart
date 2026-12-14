@@ -46,8 +46,9 @@ class _SportsZIdScreenState extends ConsumerState<SportsZIdScreen> {
   Future<void> _rotateQr() async {
     setState(() => _rotating = true);
     try {
-      final res = await (widget.onRotateQr?.call() ??
-          ref.read(profileControllerProvider.notifier).rotateQr());
+      final res =
+          await (widget.onRotateQr?.call() ??
+              ref.read(profileControllerProvider.notifier).rotateQr());
       final data = responseData(res);
       if (!mounted) return;
       setState(() {
@@ -281,7 +282,9 @@ class _SportsZIdScreenState extends ConsumerState<SportsZIdScreen> {
                             border: Border.all(color: AppColors.border),
                           ),
                           child: QrImageView(
-                            data: (data['qr_token'] as String?)?.isNotEmpty == true
+                            data:
+                                (data['qr_token'] as String?)?.isNotEmpty ==
+                                    true
                                 ? data['qr_token'].toString()
                                 : id,
                             version: QrVersions.auto,
@@ -317,7 +320,9 @@ class _SportsZIdScreenState extends ConsumerState<SportsZIdScreen> {
                                   ),
                                 )
                               : const Icon(Icons.refresh, size: 18),
-                          label: Text(_rotating ? 'Rotating…' : 'Rotate QR Code'),
+                          label: Text(
+                            _rotating ? 'Rotating…' : 'Rotate QR Code',
+                          ),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.gold,
                             side: const BorderSide(color: AppColors.gold),
