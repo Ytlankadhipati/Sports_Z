@@ -1,14 +1,12 @@
 import 'package:flutter/widgets.dart';
 
+import '../account/presentation/screens/security_screen.dart';
 import 'settings_placeholder_screen.dart';
 import 'settings_screen.dart';
 
 final Map<String, WidgetBuilder> settingsRoutes = {
   '/settings': (_) => const SettingsScreen(),
-  '/settings/security': (_) => const SettingsPlaceholderScreen(
-    title: 'Security',
-    description: 'Sign-in methods and active devices will appear here.',
-  ),
+  '/settings/security': (_) => const SecurityScreen(),
   '/settings/communication': (_) => const SettingsPlaceholderScreen(
     title: 'Communication',
     description: 'Messaging and contact preferences will appear here.',

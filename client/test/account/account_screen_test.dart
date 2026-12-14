@@ -8,6 +8,7 @@ import 'package:sports_z/core/network/api_exception.dart';
 import 'package:sports_z/features/account/data/repositories/account_repository.dart';
 import 'package:sports_z/features/account/presentation/controllers/account_controller.dart';
 import 'package:sports_z/features/account/presentation/screens/account_screen.dart';
+import 'package:sports_z/features/account/presentation/screens/security_screen.dart';
 
 class _FakeAccountRepository extends AccountRepository {
   _FakeAccountRepository(this._handler) : super(Dio());
@@ -147,7 +148,7 @@ void main() {
     expect(find.text('Ravi Kumar'), findsOneWidget);
   });
 
-  testWidgets('ST02 Security row is a non-interactive placeholder', (
+  testWidgets('ST02 Security row opens ST03 SecurityScreen', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -159,9 +160,10 @@ void main() {
     await tester.tap(find.text('Security'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(AccountScreen), findsOneWidget);
-    expect(find.byType(Scaffold), findsOneWidget);
-    expect(find.text('Coming soon'), findsOneWidget);
+    expect(find.byType(SecurityScreen), findsOneWidget);
+    expect(find.text('Sign-in methods'), findsOneWidget);
+    expect(find.text('Manage linked accounts'), findsOneWidget);
+    expect(find.text('Reset password'), findsOneWidget);
   });
 
   test('accountLoadError maps status codes to safe messages', () {
