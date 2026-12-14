@@ -204,7 +204,7 @@ void main() {
     expect(repo.verificationRows.length, 2);
   });
 
-  testWidgets('MediaGalleryScreen and DocumentsScreen render items', (
+  testWidgets('MediaGalleryScreen and DocumentsScreen render and delete items', (
     tester,
   ) async {
     final repo = _FakeM5Repository();
@@ -212,9 +212,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('sprint_clip.mp4'), findsOneWidget);
 
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pumpAndSettle();
+    expect(find.text('sprint_clip.mp4'), findsNothing);
+
     await tester.pumpWidget(_wrap(DocumentsScreen(repository: repo)));
     await tester.pumpAndSettle();
     expect(find.text('aadhaar_card.pdf'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    await tester.pumpAndSettle();
+    expect(find.text('aadhaar_card.pdf'), findsNothing);
   });
 
   testWidgets('openAddOnStart opens Add dialog directly', (tester) async {
