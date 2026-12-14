@@ -26,8 +26,14 @@ class AppColors {
   // ---- 3. Status & Feedback ----
   static const Color error = Color(0xFFD32F2F);              // Destructive / Error
   static const Color success = Color(0xFF2E7D32);            // Success
+  static const Color successBg = Color(0xFFE8F5E9);          // Success pill bg
+  static const Color successBorder = Color(0xFF81C784);      // Success pill border
+  static const Color successLight = Color(0xFF91D096);       // Success text on dark
   static const Color warning = Color(0xFFED6C02);            // Warning
   static const Color info = Color(0xFF1976D2);               // Info
+  static const Color googleRed = Color(0xFFEA4335);          // Google provider icon
+  static const Color statusOkBright = Color(0xFF5CD68A);     // Status OK on dark cards
+  static const Color statusErrorBright = Color(0xFFFF8A80);  // Status error on dark cards
 
   // ---- 4. Compatibility Aliases (for existing screens) ----
   static const Color ink = textPrimary;
@@ -54,8 +60,20 @@ class AppColors {
   // ---- 5. Preserved Dark Theme Palette (for architectural structure only) ----
   static const Color darkBackground = Color(0xFF111111);
   static const Color darkSurface = Color(0xFF1C1C1C);
+  static const Color darkSurfaceAlt = Color(0xFF1A1A1A);
   static const Color darkBorder = Color(0xFF333333);
   static const Color darkMuted = Color(0xFF9A9A9A);
+  static const Color darkSubtleText = Color(0xFFAAAAAA);
+  static const Color splashDarkBg = Color(0xFF130600);
+  static const Color darkWarmBottom = Color(0xFF120D02);
+  static const Color darkWarmCard = Color(0xFF302919);
+  static const Color darkWarmDisabled = Color(0xFF211F1A);
+  static const Color darkGold = Color(0xFFC49A2A);
+  static const Color goldTintBorder = Color(0xFFE8D7AA);
+  static const Color lightMutedBorder = Color(0xFFCCCCCC);
+  static const Color overlayScrimLight = Color(0x66000000);
+  static const Color overlayScrimDark = Color(0x99000000);
+  static const Color shadowDark = Color(0x30000000);
 }
 
 /// Standard SportsZ Typography specs (Inter font family)
