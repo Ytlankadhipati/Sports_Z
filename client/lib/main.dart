@@ -9,6 +9,7 @@ import 'features/achievements/presentation/achievements_screen.dart';
 import 'features/auth/presentation/controllers/auth_controller.dart';
 import 'features/auth/presentation/screens/session_expired_screen.dart';
 import 'features/auth/presentation/screens/splash_screen.dart';
+import 'features/b1/dashboard/screens/coach_dashboard_screen.dart';
 import 'features/documents/presentation/documents_screen.dart';
 import 'features/events/presentation/screens/events_screen.dart';
 import 'features/home/routes.dart';
@@ -80,6 +81,7 @@ class MyApp extends ConsumerWidget {
         '/events': (_) => const EventsScreen(),
         '/opportunities': (_) => const OpportunitiesScreen(),
         '/saved': (_) => const SavedScreen(),
+        '/coach-dashboard': (_) => const CoachDashboardScreen(),
         '/settings/account': (_) => const AccountScreen(),
       },
       home: const SplashScreen(),
