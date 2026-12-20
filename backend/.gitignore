@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 secrets/
+var/
+.env
+.env.*
+!.env.m5.example

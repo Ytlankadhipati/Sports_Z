@@ -6,5 +6,6 @@ class AchievementsScreen extends StatelessWidget {
   const AchievementsScreen({super.key});
   @override
   Widget build(BuildContext context) => M5RecordsScreen(
+    kind: 'achievements',
     title: 'Achievements', load: (repo) => repo.achievements());
 }

@@ -6,5 +6,6 @@ class MediaGalleryScreen extends StatelessWidget {
   const MediaGalleryScreen({super.key});
   @override
   Widget build(BuildContext context) => M5RecordsScreen(
+    kind: 'media',
     title: 'Media & Evidence', load: (repo) => repo.media());
 }

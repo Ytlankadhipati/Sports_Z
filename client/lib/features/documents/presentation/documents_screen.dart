@@ -6,5 +6,6 @@ class DocumentsScreen extends StatelessWidget {
   const DocumentsScreen({super.key});
   @override
   Widget build(BuildContext context) => M5RecordsScreen(
+    kind: 'documents',
     title: 'My Documents', load: (repo) => repo.documents());
 }

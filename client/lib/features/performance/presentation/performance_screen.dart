@@ -6,6 +6,7 @@ class PerformanceScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => M5RecordsScreen(
+    kind: 'performance',
     title: 'My Performance',
     load: (r) => r.performance(),
   );

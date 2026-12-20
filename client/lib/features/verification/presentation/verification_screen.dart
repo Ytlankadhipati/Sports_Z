@@ -6,5 +6,6 @@ class VerificationScreen extends StatelessWidget {
   const VerificationScreen({super.key});
   @override
   Widget build(BuildContext context) => M5RecordsScreen(
+    kind: 'verification',
     title: 'Verification Centre', load: (repo) => repo.verification());
 }
