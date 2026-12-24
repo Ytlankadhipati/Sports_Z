@@ -12,6 +12,7 @@ class DeeplinkRouter {
 
   static final Map<String, String> _prefixToRoute = {
     '/home': '/home',
+    '/dashboard': '/dashboard',
     '/performance': '/performance',
     '/achievements': '/achievements',
     '/media': '/media',
@@ -31,7 +32,7 @@ class DeeplinkRouter {
     '/settings/communication': '/settings/communication',
     '/settings/data': '/settings/data',
     '/settings/delete-account': '/settings/delete-account',
-    '/settings/notifications': '/notifications',
+    '/settings/notifications': '/settings/notifications',
     '/help': '/help',
     '/settings': '/settings',
   };
