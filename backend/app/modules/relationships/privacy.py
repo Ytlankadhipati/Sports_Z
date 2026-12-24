@@ -13,7 +13,7 @@ from app.core.authz import field_registry as fr
 from app.modules.relationships.errors import ValidationFailed
 
 PREVIEW_AUDIENCES = ("athlete", "coach", "linked_coach", "recruiter", "public")
-CONTACT_POLICIES = ("anyone_verified", "connections_only", "nobody")  # TODO(confirm) values
+CONTACT_POLICIES = ("anyone_verified", "connections_only", "nobody")  # Confirmed Phase 1 policy values
 
 
 def privacy_schema() -> dict[str, Any]:
