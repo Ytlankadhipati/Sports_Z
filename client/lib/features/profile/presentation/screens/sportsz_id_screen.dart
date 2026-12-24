@@ -10,6 +10,7 @@ import '../../../../shared/theme/app_theme.dart';
 import '../../../../core/network/api_exception.dart';
 import '../controllers/profile_controller.dart';
 import 'profile_edit_support.dart';
+import 'public_id_screen.dart';
 import '../widgets/share_sportsz_id_sheet.dart';
 
 typedef SportsZIdentityLoader = Future<Map<String, dynamic>> Function();
@@ -38,16 +39,51 @@ class SportsZIdScreen extends ConsumerStatefulWidget {
 class _SportsZIdScreenState extends ConsumerState<SportsZIdScreen> {
   bool _loading = true;
   bool _rotating = false;
+  bool _showPhoto = true;
+  bool _savingPhotoToggle = false;
   String? _error;
   Map<String, dynamic>? _identity;
   final GlobalKey _cardKey = GlobalKey();
   bool _autoShared = false;
 
+  Future<void> _togglePublicPhoto(bool value) async {
+    setState(() {
+      _showPhoto = value;
+      _savingPhotoToggle = true;
+    });
+    try {
+      await ref.read(profileControllerProvider.notifier).saveProfile({
+        'privacy': {
+          'field_overrides': {'photo': value},
+        },
+      });
+      if (mounted) setState(() => _savingPhotoToggle = false);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _showPhoto = !value;
+        _savingPhotoToggle = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            profileRequestError(
+              e,
+              saving: true,
+              fallback: 'Could not update public photo setting.',
+            ),
+          ),
+        ),
+      );
+    }
+  }
+
   Future<void> _rotateQr() async {
     setState(() => _rotating = true);
     try {
-      final res = await (widget.onRotateQr?.call() ??
-          ref.read(profileControllerProvider.notifier).rotateQr());
+      final res =
+          await (widget.onRotateQr?.call() ??
+              ref.read(profileControllerProvider.notifier).rotateQr());
       final data = responseData(res);
       if (!mounted) return;
       setState(() {
@@ -281,7 +317,9 @@ class _SportsZIdScreenState extends ConsumerState<SportsZIdScreen> {
                             border: Border.all(color: AppColors.border),
                           ),
                           child: QrImageView(
-                            data: (data['qr_token'] as String?)?.isNotEmpty == true
+                            data:
+                                (data['qr_token'] as String?)?.isNotEmpty ==
+                                    true
                                 ? data['qr_token'].toString()
                                 : id,
                             version: QrVersions.auto,
@@ -317,13 +355,52 @@ class _SportsZIdScreenState extends ConsumerState<SportsZIdScreen> {
                                   ),
                                 )
                               : const Icon(Icons.refresh, size: 18),
-                          label: Text(_rotating ? 'Rotating…' : 'Rotate QR Code'),
+                          label: Text(
+                            _rotating ? 'Rotating…' : 'Rotate QR Code',
+                          ),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.gold,
                             side: const BorderSide(color: AppColors.gold),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        const Divider(color: AppColors.divider),
+                        Material(
+                          color: Colors.transparent,
+                          child: SwitchListTile.adaptive(
+                            contentPadding: EdgeInsets.zero,
+                            value: _showPhoto,
+                            activeThumbColor: AppColors.gold,
+                            title: const Text(
+                              'Show photo on public ID',
+                              style: AppTypography.bodyMedium,
+                            ),
+                            onChanged: _savingPhotoToggle
+                                ? null
+                                : _togglePublicPhoto,
+                          ),
+                        ),
+                        TextButton.icon(
+                          onPressed: id.isEmpty
+                              ? null
+                              : () => Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        PublicIdScreen(sportszId: id),
+                                  ),
+                                ),
+                          icon: const Icon(
+                            Icons.open_in_new,
+                            size: 16,
+                            color: AppColors.deepAccent,
+                          ),
+                          label: const Text(
+                            'View Public ID Page',
+                            style: TextStyle(color: AppColors.deepAccent),
                           ),
                         ),
                       ],
@@ -365,11 +442,11 @@ class _DigitalIdCard extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
-      color: const Color(0xFF111111),
+      color: AppColors.darkBackground,
       borderRadius: BorderRadius.circular(28),
       boxShadow: const [
         BoxShadow(
-          color: Color(0x30000000),
+          color: AppColors.shadowDark,
           blurRadius: 28,
           offset: Offset(0, 16),
         ),

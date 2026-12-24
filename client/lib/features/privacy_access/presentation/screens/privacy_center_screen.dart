@@ -86,9 +86,9 @@ class _PrivacyFormState extends ConsumerState<_PrivacyForm> {
 
   Widget _link(IconData icon, String title, Widget Function() screen) {
     return M4Card(
-      onTap: () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => screen())),
+      onTap: () =>
+          Navigator.of(context)
+              .push(MaterialPageRoute<void>(builder: (_) => screen())),
       child: Row(
         children: [
           Icon(icon, color: AppColors.gold),
@@ -220,11 +220,7 @@ class _PrivacyFormState extends ConsumerState<_PrivacyForm> {
           'Connections',
           () => const ConnectionsScreen(),
         ),
-        _link(
-          Icons.block,
-          'Blocked users',
-          () => const BlockedUsersScreen(),
-        ),
+        _link(Icons.block, 'Blocked users', () => const BlockedUsersScreen()),
       ],
     );
   }

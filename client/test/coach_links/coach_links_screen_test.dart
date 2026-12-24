@@ -71,48 +71,53 @@ Widget _app(Widget screen, _FakeCoachLinksRepository repo) => ProviderScope(
 );
 
 void main() {
-  testWidgets('L01 CoachLinksScreen renders request and approve triggers callback', (tester) async {
-    var approved = false;
-    final repo = _FakeCoachLinksRepository(
-      items: [
-        const CoachLinkItem(
-          id: 'link_1',
-          status: 'requested',
-          sportId: 'cricket',
-          initiatedByMe: false,
-          myRole: 'athlete',
-          counterpart: Counterpart(userId: 'c_1', name: 'Coach Dravid'),
-        ),
-      ],
-      onApprove: (id) async {
-        approved = true;
-        return const CoachLinkItem(
-          id: 'link_1',
-          status: 'active',
-          sportId: 'cricket',
-          initiatedByMe: false,
-          myRole: 'athlete',
-          counterpart: Counterpart(userId: 'c_1', name: 'Coach Dravid'),
-        );
-      },
-    );
+  testWidgets(
+    'L01 CoachLinksScreen renders request and approve triggers callback',
+    (tester) async {
+      var approved = false;
+      final repo = _FakeCoachLinksRepository(
+        items: [
+          const CoachLinkItem(
+            id: 'link_1',
+            status: 'requested',
+            sportId: 'cricket',
+            initiatedByMe: false,
+            myRole: 'athlete',
+            counterpart: Counterpart(userId: 'c_1', name: 'Coach Dravid'),
+          ),
+        ],
+        onApprove: (id) async {
+          approved = true;
+          return const CoachLinkItem(
+            id: 'link_1',
+            status: 'active',
+            sportId: 'cricket',
+            initiatedByMe: false,
+            myRole: 'athlete',
+            counterpart: Counterpart(userId: 'c_1', name: 'Coach Dravid'),
+          );
+        },
+      );
 
-    await tester.pumpWidget(_app(const CoachLinksScreen(), repo));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(_app(const CoachLinksScreen(), repo));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Coach links'), findsOneWidget);
-    expect(find.text('Coach Dravid'), findsOneWidget);
-    expect(find.text('cricket'), findsOneWidget);
-    expect(find.text('Approve'), findsOneWidget);
-    expect(find.text('Decline'), findsOneWidget);
+      expect(find.text('Coach links'), findsOneWidget);
+      expect(find.text('Coach Dravid'), findsOneWidget);
+      expect(find.text('cricket'), findsOneWidget);
+      expect(find.text('Approve'), findsOneWidget);
+      expect(find.text('Decline'), findsOneWidget);
 
-    await tester.tap(find.text('Approve'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('Approve'));
+      await tester.pumpAndSettle();
 
-    expect(approved, isTrue);
-  });
+      expect(approved, isTrue);
+    },
+  );
 
-  testWidgets('L01 CoachLinksScreen decline triggers decline callback', (tester) async {
+  testWidgets('L01 CoachLinksScreen decline triggers decline callback', (
+    tester,
+  ) async {
     var declined = false;
     final repo = _FakeCoachLinksRepository(
       items: [
@@ -148,48 +153,53 @@ void main() {
     expect(declined, isTrue);
   });
 
-  testWidgets('L02 CoachLinkDetailScreen displays active link details and end action', (tester) async {
-    var ended = false;
-    final repo = _FakeCoachLinksRepository(
-      items: [],
-      onEnd: (id) async {
-        ended = true;
-        return const CoachLinkItem(
-          id: 'link_2',
-          status: 'ended',
-          sportId: 'football',
-          initiatedByMe: true,
-          myRole: 'athlete',
-          counterpart: Counterpart(userId: 'c_2', name: 'Coach Pep'),
-        );
-      },
-    );
+  testWidgets(
+    'L02 CoachLinkDetailScreen displays active link details and end action',
+    (tester) async {
+      var ended = false;
+      final repo = _FakeCoachLinksRepository(
+        items: [],
+        onEnd: (id) async {
+          ended = true;
+          return const CoachLinkItem(
+            id: 'link_2',
+            status: 'ended',
+            sportId: 'football',
+            initiatedByMe: true,
+            myRole: 'athlete',
+            counterpart: Counterpart(userId: 'c_2', name: 'Coach Pep'),
+          );
+        },
+      );
 
-    const link = CoachLinkItem(
-      id: 'link_2',
-      status: 'active',
-      sportId: 'football',
-      initiatedByMe: true,
-      myRole: 'athlete',
-      counterpart: Counterpart(userId: 'c_2', name: 'Coach Pep'),
-    );
+      const link = CoachLinkItem(
+        id: 'link_2',
+        status: 'active',
+        sportId: 'football',
+        initiatedByMe: true,
+        myRole: 'athlete',
+        counterpart: Counterpart(userId: 'c_2', name: 'Coach Pep'),
+      );
 
-    await tester.pumpWidget(_app(const CoachLinkDetailScreen(link: link), repo));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        _app(const CoachLinkDetailScreen(link: link), repo),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Coach Pep'), findsOneWidget);
-    expect(find.text('Your coach'), findsOneWidget);
-    expect(find.text('football'), findsOneWidget);
-    expect(find.text('End link'), findsOneWidget);
+      expect(find.text('Coach Pep'), findsOneWidget);
+      expect(find.text('Your coach'), findsOneWidget);
+      expect(find.text('football'), findsOneWidget);
+      expect(find.text('End link'), findsOneWidget);
 
-    await tester.tap(find.text('End link'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('End link'));
+      await tester.pumpAndSettle();
 
-    // Confirm dialog appears
-    expect(find.text('End this link?'), findsOneWidget);
-    await tester.tap(find.widgetWithText(TextButton, 'Confirm'));
-    await tester.pumpAndSettle();
+      // Confirm dialog appears
+      expect(find.text('End this link?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Confirm'));
+      await tester.pumpAndSettle();
 
-    expect(ended, isTrue);
-  });
+      expect(ended, isTrue);
+    },
+  );
 }

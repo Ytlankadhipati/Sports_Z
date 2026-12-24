@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 
 const kGoldGradient = LinearGradient(
@@ -112,9 +113,7 @@ class WaveSheet extends StatelessWidget {
           width: double.infinity,
           constraints: BoxConstraints(minHeight: minHeight),
           padding: const EdgeInsets.fromLTRB(24, 56, 24, 20),
-          decoration: const BoxDecoration(
-            color: AppColors.background,
-          ),
+          decoration: const BoxDecoration(color: AppColors.background),
           child: child,
         ),
       ),

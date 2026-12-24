@@ -80,7 +80,9 @@ Widget _app(Widget screen, _FakeConnectionsRepository repo) => ProviderScope(
 );
 
 void main() {
-  testWidgets('C01 ConnectScreen sends request and pops on success', (tester) async {
+  testWidgets('C01 ConnectScreen sends request and pops on success', (
+    tester,
+  ) async {
     var requested = false;
     final repo = _FakeConnectionsRepository(
       items: [],
@@ -98,7 +100,13 @@ void main() {
     );
 
     await tester.pumpWidget(
-      _app(const ConnectScreen(targetUserId: 'coach_123', targetName: 'Coach Smith'), repo),
+      _app(
+        const ConnectScreen(
+          targetUserId: 'coach_123',
+          targetName: 'Coach Smith',
+        ),
+        repo,
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -112,90 +120,98 @@ void main() {
     expect(requested, isTrue);
   });
 
-  testWidgets('C02 ConnectionsScreen displays incoming requests and accept works', (tester) async {
-    var accepted = false;
-    final repo = _FakeConnectionsRepository(
-      items: [
-        const ConnectionItem(
-          id: 'conn_1',
-          status: 'requested',
-          direction: 'incoming',
-          counterpart: Counterpart(userId: 'athlete_2', name: 'Rohan Sharma'),
-          blockedByMe: false,
-          note: 'Let us connect',
-        ),
-      ],
-      onRespond: (id, accept) async {
-        accepted = accept;
-        return const ConnectionItem(
-          id: 'conn_1',
-          status: 'accepted',
-          direction: 'incoming',
-          counterpart: Counterpart(userId: 'athlete_2', name: 'Rohan Sharma'),
-          blockedByMe: false,
-        );
-      },
-    );
+  testWidgets(
+    'C02 ConnectionsScreen displays incoming requests and accept works',
+    (tester) async {
+      var accepted = false;
+      final repo = _FakeConnectionsRepository(
+        items: [
+          const ConnectionItem(
+            id: 'conn_1',
+            status: 'requested',
+            direction: 'incoming',
+            counterpart: Counterpart(userId: 'athlete_2', name: 'Rohan Sharma'),
+            blockedByMe: false,
+            note: 'Let us connect',
+          ),
+        ],
+        onRespond: (id, accept) async {
+          accepted = accept;
+          return const ConnectionItem(
+            id: 'conn_1',
+            status: 'accepted',
+            direction: 'incoming',
+            counterpart: Counterpart(userId: 'athlete_2', name: 'Rohan Sharma'),
+            blockedByMe: false,
+          );
+        },
+      );
 
-    await tester.pumpWidget(_app(const ConnectionsScreen(), repo));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(_app(const ConnectionsScreen(), repo));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Connections'), findsOneWidget);
-    expect(find.text('Rohan Sharma'), findsOneWidget);
-    expect(find.text('Let us connect'), findsOneWidget);
-    expect(find.text('Accept'), findsOneWidget);
-    expect(find.text('Decline'), findsOneWidget);
+      expect(find.text('Connections'), findsOneWidget);
+      expect(find.text('Rohan Sharma'), findsOneWidget);
+      expect(find.text('Let us connect'), findsOneWidget);
+      expect(find.text('Accept'), findsOneWidget);
+      expect(find.text('Decline'), findsOneWidget);
 
-    await tester.tap(find.text('Accept'));
-    await tester.pumpAndSettle();
+      await tester.tap(find.text('Accept'));
+      await tester.pumpAndSettle();
 
-    expect(accepted, isTrue);
-  });
+      expect(accepted, isTrue);
+    },
+  );
 
-  testWidgets('C02 ConnectionsScreen block triggers confirmation and repository call', (tester) async {
-    var blocked = false;
-    final repo = _FakeConnectionsRepository(
-      items: [
-        const ConnectionItem(
-          id: 'conn_2',
-          status: 'accepted',
-          direction: 'incoming',
-          counterpart: Counterpart(userId: 'user_bad', name: 'Bad Actor'),
-          blockedByMe: false,
-        ),
-      ],
-      onBlock: (target) async {
-        blocked = true;
-        return ConnectionItem(
-          id: 'conn_2',
-          status: 'blocked',
-          direction: 'incoming',
-          counterpart: Counterpart(userId: target, name: 'Bad Actor'),
-          blockedByMe: true,
-        );
-      },
-    );
+  testWidgets(
+    'C02 ConnectionsScreen block triggers confirmation and repository call',
+    (tester) async {
+      var blocked = false;
+      final repo = _FakeConnectionsRepository(
+        items: [
+          const ConnectionItem(
+            id: 'conn_2',
+            status: 'accepted',
+            direction: 'incoming',
+            counterpart: Counterpart(userId: 'user_bad', name: 'Bad Actor'),
+            blockedByMe: false,
+          ),
+        ],
+        onBlock: (target) async {
+          blocked = true;
+          return ConnectionItem(
+            id: 'conn_2',
+            status: 'blocked',
+            direction: 'incoming',
+            counterpart: Counterpart(userId: target, name: 'Bad Actor'),
+            blockedByMe: true,
+          );
+        },
+      );
 
-    await tester.pumpWidget(_app(const ConnectionsScreen(), repo));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(_app(const ConnectionsScreen(), repo));
+      await tester.pumpAndSettle();
 
-    // Switch to Connected tab
-    await tester.tap(find.text('Connected'));
-    await tester.pumpAndSettle();
+      // Switch to Connected tab
+      await tester.tap(find.text('Connected'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Bad Actor'), findsOneWidget);
-    await tester.tap(find.text('Block'));
-    await tester.pumpAndSettle();
+      expect(find.text('Bad Actor'), findsOneWidget);
+      await tester.tap(find.text('Block'));
+      await tester.pumpAndSettle();
 
-    // Confirmation dialog
-    expect(find.text('Block Bad Actor?'), findsOneWidget);
-    await tester.tap(find.widgetWithText(TextButton, 'Block').last);
-    await tester.pumpAndSettle();
+      // Confirmation dialog
+      expect(find.text('Block Bad Actor?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(TextButton, 'Block').last);
+      await tester.pumpAndSettle();
 
-    expect(blocked, isTrue);
-  });
+      expect(blocked, isTrue);
+    },
+  );
 
-  testWidgets('C02 ConnectionsScreen shows empty state when no items in tab', (tester) async {
+  testWidgets('C02 ConnectionsScreen shows empty state when no items in tab', (
+    tester,
+  ) async {
     final repo = _FakeConnectionsRepository(items: []);
 
     await tester.pumpWidget(_app(const ConnectionsScreen(), repo));

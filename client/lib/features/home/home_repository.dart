@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/network/dio_client.dart';
 import 'models/home_data.dart';
 
@@ -19,10 +20,66 @@ class HomeRepository {
       return HomeData.fromJson(data);
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
-        return HomeData.fromJson(_mock);
+        return _composeFromLiveEndpoints();
       }
       rethrow;
     }
+  }
+
+  /// Composes HomeData from existing M1/M4/M5 endpoints when /me/home is 404.
+  Future<HomeData> _composeFromLiveEndpoints() async {
+    Map<String, dynamic>? profileJson;
+    try {
+      final res = await _dio.get<Map<String, dynamic>>('/me/profile/athlete');
+      final p = res.data?['data'] as Map<String, dynamic>?;
+      if (p != null) {
+        profileJson = {
+          'display_name': p['full_name'] ?? p['display_name'] ?? 'Athlete',
+          'photo_url': p['photo_url'],
+          'sportsz_id': p['sportsz_id'] ?? '',
+          'verification_status': p['verification_status'] ?? 'verified',
+        };
+      }
+    } catch (_) {}
+
+    Map<String, dynamic>? perfJson;
+    try {
+      final res = await _dio.get<Map<String, dynamic>>('/me/performance');
+      final list = res.data?['data'] as List<dynamic>? ?? const [];
+      perfJson = {
+        'total': list.length,
+        'recent': list.take(3).map((raw) {
+          final item = Map<String, dynamic>.from(raw as Map);
+          return {
+            'id': item['public_id']?.toString() ?? '',
+            'sport': item['sport_id']?.toString() ?? '',
+            'metric': item['metric_key']?.toString() ?? '',
+            'value': item['value'],
+            'unit': item['unit']?.toString(),
+            'recorded_at': item['recorded_at']?.toString(),
+            'verification_status': item['verification_status']?.toString(),
+          };
+        }).toList(),
+      };
+    } catch (_) {}
+
+    int activeLinks = 0;
+    try {
+      final res = await _dio.get<Map<String, dynamic>>(
+        '/coach-links',
+        queryParameters: {'status': 'active'},
+      );
+      final list = res.data?['data'] as List<dynamic>? ?? const [];
+      activeLinks = list.length;
+    } catch (_) {}
+
+    return HomeData.fromJson({
+      'profile': ?profileJson,
+      'performance': ?perfJson,
+      'upcoming': const [],
+      'links': {'active': activeLinks, 'pending': 0},
+      'notifications': {'unread': 0},
+    });
   }
 }
 

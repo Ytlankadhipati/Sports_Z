@@ -7,7 +7,7 @@ import 'package:sports_z/features/saved/data/models/saved_item.dart';
 import 'package:sports_z/features/saved/presentation/controllers/saved_controller.dart';
 import 'package:sports_z/shared/theme/app_theme.dart';
 
-const _savedBottom = Color(0xFF120D02);
+const _savedBottom = AppColors.darkWarmBottom;
 
 class SavedScreen extends ConsumerStatefulWidget {
   const SavedScreen({super.key});
@@ -202,11 +202,8 @@ class _SavedScreenState extends ConsumerState<SavedScreen> {
           .setSaved(item.type, item.targetId, false);
     } catch (error) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(apiErrorText(error)),
-        ),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(apiErrorText(error))));
     }
   }
 
@@ -234,7 +231,7 @@ class _FilterPill extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(right: 10),
     child: Material(
-      color: selected ? AppColors.gold : const Color(0xFF302919),
+      color: selected ? AppColors.gold : AppColors.darkWarmCard,
       borderRadius: BorderRadius.circular(24),
       child: InkWell(
         onTap: onTap,
@@ -278,7 +275,9 @@ class _SavedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = item.available ? Colors.white : Colors.white38;
     return Material(
-      color: item.available ? const Color(0xFF302919) : const Color(0xFF211F1A),
+      color: item.available
+          ? AppColors.darkWarmCard
+          : AppColors.darkWarmDisabled,
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: item.available ? onTap : null,

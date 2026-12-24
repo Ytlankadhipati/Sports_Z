@@ -20,9 +20,9 @@ import '../../../../../shared/widgets/sportsz_logo.dart';
 // ─────────────────────────────────────────────────────────────
 
 // Semantic colours not guaranteed to exist in AppColors.
-const Color _kSuccess = Color(0xFF2E7D32);
-const Color _kSuccessBg = Color(0xFFE8F5E9);
-const Color _kSuccessBorder = Color(0xFF81C784);
+const Color _kSuccess = AppColors.success;
+const Color _kSuccessBg = AppColors.successBg;
+const Color _kSuccessBorder = AppColors.successBorder;
 
 const double _kHPad = 16;
 const double _kCoverHeight = 176;
@@ -1613,7 +1613,7 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen>
       margin: const EdgeInsets.fromLTRB(_kHPad, 12, _kHPad, 0),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1A1A),
+        color: AppColors.darkSurfaceAlt,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
@@ -1622,7 +1622,7 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen>
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: const Color(0xFFC49A2A),
+              color: AppColors.darkGold,
               borderRadius: BorderRadius.circular(10),
             ),
             alignment: Alignment.center,
@@ -1645,7 +1645,7 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen>
                   style: _t(
                     10,
                     FontWeight.w600,
-                    const Color(0xFFAAAAAA),
+                    AppColors.darkSubtleText,
                     ls: 1.4,
                   ),
                 ),
@@ -1665,7 +1665,7 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen>
               padding: const EdgeInsets.symmetric(horizontal: 16),
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: const Color(0xFFC49A2A),
+                color: AppColors.darkGold,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Text(
@@ -1910,7 +1910,11 @@ class _MyProfileScreenState extends ConsumerState<MyProfileScreen>
                   color: AppColors.textPrimary,
                   size: 22,
                 ),
-                onPressed: () {}, // TODO: overflow menu
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('More profile options coming soon'),
+                  ),
+                ),
               ),
             ],
           ),

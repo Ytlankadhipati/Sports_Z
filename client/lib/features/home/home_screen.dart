@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/deeplink/deeplink_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
@@ -59,13 +60,18 @@ class _Content extends StatelessWidget {
     return ListView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(
-          AppSpacing.l, AppSpacing.s, AppSpacing.l, 96),
+        AppSpacing.l,
+        AppSpacing.s,
+        AppSpacing.l,
+        96,
+      ),
       children: [
         HomeHeader(
           profile: data.profile,
           unread: data.unreadNotifications,
-          onBell: () => Navigator.of(context).push(MaterialPageRoute(
-              builder: (_) => const NotificationsScreen())),
+          onBell: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const NotificationsScreen()),
+          ),
           onSettings: () => Navigator.of(context).pushNamed('/settings'),
         ),
         const SizedBox(height: AppSpacing.l),
@@ -76,46 +82,51 @@ class _Content extends StatelessWidget {
           SectionUnavailable(title: 'your SportsZ ID', onRetry: onRetry),
         const SizedBox(height: AppSpacing.m),
 
-        Row(children: [
-          Expanded(
-            child: StatTile(
-              icon: Icons.bar_chart,
-              value: '${data.performanceTotal ?? '–'}',
-              label: 'Performance records',
-              onTap: () => _open(context, '/performance'),
+        Row(
+          children: [
+            Expanded(
+              child: StatTile(
+                icon: Icons.bar_chart,
+                value: '${data.performanceTotal ?? '–'}',
+                label: 'Performance records',
+                onTap: () => _open(context, '/performance'),
+              ),
             ),
-          ),
-          const SizedBox(width: AppSpacing.s),
-          Expanded(
-            child: StatTile(
-              icon: Icons.groups_outlined,
-              value: '${data.activeCoachLinks ?? '–'}',
-              label: 'Coach links',
-              onTap: () => _open(context, '/coach-links'),
+            const SizedBox(width: AppSpacing.s),
+            Expanded(
+              child: StatTile(
+                icon: Icons.groups_outlined,
+                value: '${data.activeCoachLinks ?? '–'}',
+                label: 'Coach links',
+                onTap: () => _open(context, '/coach-links'),
+              ),
             ),
-          ),
-          const SizedBox(width: AppSpacing.s),
-          Expanded(
-            child: StatTile(
-              icon: Icons.event_outlined,
-              value: '${upcoming?.length ?? '–'}',
-              label: 'Upcoming',
-              onTap: () => _open(context, '/events'),
+            const SizedBox(width: AppSpacing.s),
+            Expanded(
+              child: StatTile(
+                icon: Icons.event_outlined,
+                value: '${upcoming?.length ?? '–'}',
+                label: 'Upcoming',
+                onTap: () => _open(context, '/events'),
+              ),
             ),
-          ),
-        ]),
+          ],
+        ),
         const SizedBox(height: AppSpacing.xxl),
 
-        SectionTitle('Recent performance',
-            actionLabel: 'View all',
-            onAction: () => _open(context, '/performance')),
+        SectionTitle(
+          'Recent performance',
+          actionLabel: 'View all',
+          onAction: () => _open(context, '/performance'),
+        ),
         const SizedBox(height: AppSpacing.s),
         if (perf == null)
           SectionUnavailable(title: 'performance', onRetry: onRetry)
         else if (perf.isEmpty)
           _EmptyBlock(
             title: 'No performance records yet',
-            message: 'Add your first result to start building your sports record.',
+            message:
+                'Add your first result to start building your sports record.',
             actionLabel: 'Add performance',
             onAction: () => _open(context, '/performance/new'),
           )
@@ -123,12 +134,17 @@ class _Content extends StatelessWidget {
           ..._spaced(perf.take(3).map(PerformanceRow.new)),
         const SizedBox(height: AppSpacing.xxl),
 
-        SectionTitle('Events & opportunities',
-            actionLabel: 'View all',
-            onAction: () => _open(context, '/events')),
+        SectionTitle(
+          'Events & opportunities',
+          actionLabel: 'View all',
+          onAction: () => _open(context, '/events'),
+        ),
         const SizedBox(height: AppSpacing.s),
         if (upcoming == null)
-          SectionUnavailable(title: 'events and opportunities', onRetry: onRetry)
+          SectionUnavailable(
+            title: 'events and opportunities',
+            onRetry: onRetry,
+          )
         else if (upcoming.isEmpty)
           const _EmptyBlock(
             title: 'Nothing coming up',
@@ -141,8 +157,8 @@ class _Content extends StatelessWidget {
   }
 
   List<Widget> _spaced(Iterable<Widget> items) => [
-        for (final w in items) ...[w, const SizedBox(height: AppSpacing.s)],
-      ];
+    for (final w in items) ...[w, const SizedBox(height: AppSpacing.s)],
+  ];
 }
 
 class _EmptyBlock extends StatelessWidget {
@@ -150,30 +166,40 @@ class _EmptyBlock extends StatelessWidget {
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
-  const _EmptyBlock(
-      {required this.title, required this.message, this.actionLabel, this.onAction});
+  const _EmptyBlock({
+    required this.title,
+    required this.message,
+    this.actionLabel,
+    this.onAction,
+  });
 
   @override
   Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(AppSpacing.xxl),
-        decoration: BoxDecoration(
-          color: AppColors.backgroundSecondary,
-          borderRadius: AppRadius.cardAll,
+    width: double.infinity,
+    padding: const EdgeInsets.all(AppSpacing.xxl),
+    decoration: BoxDecoration(
+      color: AppColors.backgroundSecondary,
+      borderRadius: AppRadius.cardAll,
+    ),
+    child: Column(
+      children: [
+        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          message,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
-        child: Column(children: [
-          Text(title, style: Theme.of(context).textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.xs),
-          Text(message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall),
-          if (actionLabel != null) ...[
-            const SizedBox(height: AppSpacing.l),
-            AppButton(actionLabel!,
-                variant: AppButtonVariant.secondary,
-                expand: false,
-                onPressed: onAction),
-          ],
-        ]),
-      );
+        if (actionLabel != null) ...[
+          const SizedBox(height: AppSpacing.l),
+          AppButton(
+            actionLabel!,
+            variant: AppButtonVariant.secondary,
+            expand: false,
+            onPressed: onAction,
+          ),
+        ],
+      ],
+    ),
+  );
 }

@@ -9,11 +9,7 @@ class SavedRepository {
   Future<SavedPage> list({String? type, String? cursor, int limit = 20}) async {
     final response = await _dio.get<Object?>(
       '/saved',
-      queryParameters: {
-        'limit': limit,
-        'type': ?type,
-        'cursor': ?cursor,
-      },
+      queryParameters: {'limit': limit, 'type': ?type, 'cursor': ?cursor},
     );
     final body = response.data;
     if (body is! Map || body['data'] is! List) {

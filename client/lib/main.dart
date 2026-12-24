@@ -9,6 +9,7 @@ import 'features/achievements/presentation/achievements_screen.dart';
 import 'features/auth/presentation/controllers/auth_controller.dart';
 import 'features/auth/presentation/screens/session_expired_screen.dart';
 import 'features/auth/presentation/screens/splash_screen.dart';
+import 'features/b1/dashboard/screens/coach_dashboard_screen.dart';
 import 'features/documents/presentation/documents_screen.dart';
 import 'features/events/presentation/screens/events_screen.dart';
 import 'features/home/routes.dart';
@@ -18,7 +19,9 @@ import 'features/messages/presentation/screens/conversations_screen.dart';
 import 'features/notifications/routes.dart';
 import 'features/opportunities/presentation/screens/opportunities_screen.dart';
 import 'features/performance/presentation/performance_screen.dart';
+import 'features/profile/presentation/screens/athlete_viewer_screen.dart';
 import 'features/profile/presentation/screens/sportsz_id_screen.dart';
+import 'features/saved/presentation/screens/saved_screen.dart';
 import 'features/settings/routes.dart';
 import 'features/verification/presentation/verification_screen.dart';
 import 'shared/theme/app_theme.dart';
@@ -58,17 +61,32 @@ class MyApp extends ConsumerWidget {
         ...homeRoutes,
         ...notificationsRoutes,
         ...settingsRoutes,
-        '/performance': (_) => const PerformanceScreen(),
-        '/achievements': (_) => const AchievementsScreen(),
-        '/media': (_) => const MediaGalleryScreen(),
+        '/performance': (ctx) => PerformanceScreen(
+          openAddOnStart:
+              ModalRoute.of(ctx)?.settings.arguments == '/performance/new',
+        ),
+        '/achievements': (ctx) => AchievementsScreen(
+          openAddOnStart:
+              ModalRoute.of(ctx)?.settings.arguments == '/achievements/new',
+        ),
+        '/media': (ctx) => MediaGalleryScreen(
+          openAddOnStart:
+              ModalRoute.of(ctx)?.settings.arguments == '/media/upload',
+        ),
         '/documents': (_) => const DocumentsScreen(),
         '/verification': (_) => const VerificationScreen(),
         '/sportsz-id': (_) => const SportsZIdScreen(),
+        '/athletes/view': (ctx) {
+          final id = ModalRoute.of(ctx)?.settings.arguments?.toString() ?? '';
+          return AthleteViewerScreen(sportszId: id);
+        },
         '/coach-links': (_) => const M4HubScreen(),
         '/connections': (_) => const M4HubScreen(),
         '/messages': (_) => const ConversationsScreen(),
         '/events': (_) => const EventsScreen(),
         '/opportunities': (_) => const OpportunitiesScreen(),
+        '/saved': (_) => const SavedScreen(),
+        '/coach-dashboard': (_) => const CoachDashboardScreen(),
         '/settings/account': (_) => const AccountScreen(),
       },
       home: const SplashScreen(),

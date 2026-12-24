@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../../../../../shared/theme/app_theme.dart';
@@ -87,7 +88,11 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
         backgroundColor: AppColors.surface,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.textPrimary, size: 18),
+          icon: const Icon(
+            Icons.arrow_back_ios_new,
+            color: AppColors.textPrimary,
+            size: 18,
+          ),
           onPressed: () => Navigator.pop(context),
         ),
       ),
@@ -106,7 +111,9 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Center(child: SportsZLogo(size: 26, taglineColor: AppColors.textSecondary)),
+          const Center(
+            child: SportsZLogo(size: 26, taglineColor: AppColors.textSecondary),
+          ),
           const SizedBox(height: 36),
           const Text(
             'Reset Password',
@@ -139,7 +146,11 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.error_outline, color: AppColors.error, size: 20),
+                  const Icon(
+                    Icons.error_outline,
+                    color: AppColors.error,
+                    size: 20,
+                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -167,7 +178,11 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
             decoration: InputDecoration(
               labelText: 'Email Address',
               hintText: 'athlete@example.com',
-              prefixIcon: const Icon(Icons.email_outlined, color: AppColors.gold, size: 22),
+              prefixIcon: const Icon(
+                Icons.email_outlined,
+                color: AppColors.gold,
+                size: 22,
+              ),
               filled: true,
               fillColor: AppColors.surface,
               border: OutlineInputBorder(
@@ -184,8 +199,12 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
               ),
             ),
             validator: (val) {
-              if (val == null || val.trim().isEmpty) return 'Please enter your email';
-              if (!val.contains('@') || !val.contains('.')) return 'Enter a valid email address';
+              if (val == null || val.trim().isEmpty) {
+                return 'Please enter your email';
+              }
+              if (!val.contains('@') || !val.contains('.')) {
+                return 'Enter a valid email address';
+              }
               return null;
             },
           ),
@@ -198,13 +217,18 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.gold,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: _isLoading
                   ? const SizedBox(
                       width: 22,
                       height: 22,
-                      child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
+                      child: CircularProgressIndicator(
+                        color: Colors.white,
+                        strokeWidth: 2,
+                      ),
                     )
                   : const Text(
                       'Send Reset Link',
@@ -313,10 +337,14 @@ class _RecoveryScreenState extends State<RecoveryScreen> {
               backgroundColor: AppColors.surface,
               foregroundColor: AppColors.gold,
               side: const BorderSide(color: AppColors.gold),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
             child: Text(
-              _resendCountdown > 0 ? 'Resend Link in ${_resendCountdown}s' : 'Resend Reset Link',
+              _resendCountdown > 0
+                  ? 'Resend Link in ${_resendCountdown}s'
+                  : 'Resend Reset Link',
               style: const TextStyle(
                 fontFamily: AppTypography.fontFamily,
                 fontSize: 14,

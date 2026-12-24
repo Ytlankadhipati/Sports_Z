@@ -43,7 +43,7 @@ class _FakePrivacyAccessRepository extends PrivacyAccessRepository {
 
 class _FakeConnectionsRepoForBlocked extends ConnectionsRepository {
   _FakeConnectionsRepoForBlocked({required this.blockedItems, this.onUnblock})
-      : super(Dio());
+    : super(Dio());
 
   final List<ConnectionItem> blockedItems;
   Future<void> Function(String id)? onUnblock;
@@ -64,52 +64,60 @@ Widget _appWithPrivacy(
 }) => ProviderScope(
   overrides: [
     privacyAccessRepositoryProvider.overrideWithValue(repo),
-    if (connRepo != null) connectionsRepositoryProvider.overrideWithValue(connRepo),
+    if (connRepo != null)
+      connectionsRepositoryProvider.overrideWithValue(connRepo),
   ],
   child: MaterialApp(home: screen),
 );
 
 void main() {
-  testWidgets('PR01 PrivacyCenterScreen displays settings and toggles discoverability', (tester) async {
-    var saved = false;
-    final repo = _FakePrivacyAccessRepository(
-      schemaData: const PrivacySchema(
-        contactPolicyOptions: ['everyone', 'coaches_only'],
-        fields: [
-          PrivacyField(field: 'city', visibleTo: ['public']),
-        ],
-        previewAudiences: ['athlete', 'coach', 'public'],
-      ),
-      settingsData: const PrivacySettingsValue(
-        discoverable: true,
-        contactPolicy: 'everyone',
-        hiddenFields: {},
-      ),
-      previewData: {'city': 'Delhi'},
-      onSaveSettings: (v) async {
-        saved = true;
-      },
-    );
+  testWidgets(
+    'PR01 PrivacyCenterScreen displays settings and toggles discoverability',
+    (tester) async {
+      var saved = false;
+      final repo = _FakePrivacyAccessRepository(
+        schemaData: const PrivacySchema(
+          contactPolicyOptions: ['everyone', 'coaches_only'],
+          fields: [
+            PrivacyField(field: 'city', visibleTo: ['public']),
+          ],
+          previewAudiences: ['athlete', 'coach', 'public'],
+        ),
+        settingsData: const PrivacySettingsValue(
+          discoverable: true,
+          contactPolicy: 'everyone',
+          hiddenFields: {},
+        ),
+        previewData: {'city': 'Delhi'},
+        onSaveSettings: (v) async {
+          saved = true;
+        },
+      );
 
-    await tester.pumpWidget(_appWithPrivacy(const PrivacyCenterScreen(), repo));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        _appWithPrivacy(const PrivacyCenterScreen(), repo),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Privacy'), findsOneWidget);
-    expect(find.text('Discoverable'), findsOneWidget);
-    expect(find.text('Profile fields'), findsOneWidget);
+      expect(find.text('Privacy'), findsOneWidget);
+      expect(find.text('Discoverable'), findsOneWidget);
+      expect(find.text('Profile fields'), findsOneWidget);
 
-    // Toggle discoverable switch
-    await tester.tap(find.widgetWithText(SwitchListTile, 'Discoverable'));
-    await tester.pumpAndSettle();
+      // Toggle discoverable switch
+      await tester.tap(find.widgetWithText(SwitchListTile, 'Discoverable'));
+      await tester.pumpAndSettle();
 
-    expect(find.text('Save changes'), findsOneWidget);
-    await tester.tap(find.text('Save changes'));
-    await tester.pumpAndSettle();
+      expect(find.text('Save changes'), findsOneWidget);
+      await tester.tap(find.text('Save changes'));
+      await tester.pumpAndSettle();
 
-    expect(saved, isTrue);
-  });
+      expect(saved, isTrue);
+    },
+  );
 
-  testWidgets('PR08 ViewAsScreen renders audiences and shows preview values', (tester) async {
+  testWidgets('PR08 ViewAsScreen renders audiences and shows preview values', (
+    tester,
+  ) async {
     final repo = _FakePrivacyAccessRepository(
       schemaData: const PrivacySchema(
         contactPolicyOptions: [],
@@ -117,14 +125,14 @@ void main() {
         previewAudiences: ['athlete', 'coach'],
       ),
       settingsData: const PrivacySettingsValue(),
-      previewData: {
-        'full_name': 'Ayush Awasthi',
-        'city': 'Lucknow',
-      },
+      previewData: {'full_name': 'Ayush Awasthi', 'city': 'Lucknow'},
     );
 
     await tester.pumpWidget(
-      _appWithPrivacy(const ViewAsScreen(audiences: ['athlete', 'coach']), repo),
+      _appWithPrivacy(
+        const ViewAsScreen(audiences: ['athlete', 'coach']),
+        repo,
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -135,10 +143,16 @@ void main() {
     expect(find.text('Lucknow'), findsOneWidget);
   });
 
-  testWidgets('PR09 BlockedUsersScreen displays blocked list and unblocks', (tester) async {
+  testWidgets('PR09 BlockedUsersScreen displays blocked list and unblocks', (
+    tester,
+  ) async {
     var unblocked = false;
     final privacyRepo = _FakePrivacyAccessRepository(
-      schemaData: const PrivacySchema(contactPolicyOptions: [], fields: [], previewAudiences: []),
+      schemaData: const PrivacySchema(
+        contactPolicyOptions: [],
+        fields: [],
+        previewAudiences: [],
+      ),
       settingsData: const PrivacySettingsValue(),
       previewData: {},
     );
@@ -158,7 +172,11 @@ void main() {
     );
 
     await tester.pumpWidget(
-      _appWithPrivacy(const BlockedUsersScreen(), privacyRepo, connRepo: connRepo),
+      _appWithPrivacy(
+        const BlockedUsersScreen(),
+        privacyRepo,
+        connRepo: connRepo,
+      ),
     );
     await tester.pumpAndSettle();
 

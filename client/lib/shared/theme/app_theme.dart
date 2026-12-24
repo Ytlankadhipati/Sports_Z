@@ -6,28 +6,50 @@ class AppColors {
   AppColors._();
 
   // ---- 1. Primary Brand & Accent Colors ----
-  static const Color gold = Color(0xFFBB8610);        // Primary Brand Gold: CTAs, active nav, highlights
-  static const Color deepAccent = Color(0xFF5D4308);  // Deep Accent: Strong gold text, selected chip text
+  static const Color gold = Color(
+    0xFFBB8610,
+  ); // Primary Brand Gold: CTAs, active nav, highlights
+  static const Color deepAccent = Color(
+    0xFF5D4308,
+  ); // Deep Accent: Strong gold text, selected chip text
   static const Color deepGold = deepAccent;
-  static const Color lightGold = Color(0xFFFFF8E7);   // Light Gold: Selected card/chip tint, soft highlight
+  static const Color lightGold = Color(
+    0xFFFFF8E7,
+  ); // Light Gold: Selected card/chip tint, soft highlight
 
   // ---- 2. Light Neutrals (Primary UI Experience) ----
-  static const Color background = Color(0xFFFFFFFF);         // Main Background
-  static const Color secondaryBackground = Color(0xFFF8F8F8);// Secondary Background / Sections
+  static const Color background = Color(0xFFFFFFFF); // Main Background
+  static const Color secondaryBackground = Color(
+    0xFFF8F8F8,
+  ); // Secondary Background / Sections
   static const Color backgroundSecondary = secondaryBackground;
-  static const Color surface = Color(0xFFFFFFFF);            // Cards, inputs, dialogs
-  static const Color textPrimary = Color(0xFF111111);        // Main headings, important text
-  static const Color textSecondary = Color(0xFF5F6368);      // Secondary information
-  static const Color textMuted = Color(0xFF8A8A8A);          // Placeholder, muted information
-  static const Color textDisabled = Color(0xFFBDBDBD);       // Disabled text
-  static const Color border = Color(0xFFE5E5E5);             // Borders
-  static const Color divider = Color(0xFFEEEEEE);            // Dividers
+  static const Color surface = Color(0xFFFFFFFF); // Cards, inputs, dialogs
+  static const Color textPrimary = Color(
+    0xFF111111,
+  ); // Main headings, important text
+  static const Color textSecondary = Color(0xFF5F6368); // Secondary information
+  static const Color textMuted = Color(
+    0xFF8A8A8A,
+  ); // Placeholder, muted information
+  static const Color textDisabled = Color(0xFFBDBDBD); // Disabled text
+  static const Color border = Color(0xFFE5E5E5); // Borders
+  static const Color divider = Color(0xFFEEEEEE); // Dividers
 
   // ---- 3. Status & Feedback ----
-  static const Color error = Color(0xFFD32F2F);              // Destructive / Error
-  static const Color success = Color(0xFF2E7D32);            // Success
-  static const Color warning = Color(0xFFED6C02);            // Warning
-  static const Color info = Color(0xFF1976D2);               // Info
+  static const Color error = Color(0xFFD32F2F); // Destructive / Error
+  static const Color success = Color(0xFF2E7D32); // Success
+  static const Color successBg = Color(0xFFE8F5E9); // Success pill bg
+  static const Color successBorder = Color(0xFF81C784); // Success pill border
+  static const Color successLight = Color(0xFF91D096); // Success text on dark
+  static const Color warning = Color(0xFFED6C02); // Warning
+  static const Color info = Color(0xFF1976D2); // Info
+  static const Color googleRed = Color(0xFFEA4335); // Google provider icon
+  static const Color statusOkBright = Color(
+    0xFF5CD68A,
+  ); // Status OK on dark cards
+  static const Color statusErrorBright = Color(
+    0xFFFF8A80,
+  ); // Status error on dark cards
 
   // ---- 4. Compatibility Aliases (for existing screens) ----
   static const Color ink = textPrimary;
@@ -54,8 +76,20 @@ class AppColors {
   // ---- 5. Preserved Dark Theme Palette (for architectural structure only) ----
   static const Color darkBackground = Color(0xFF111111);
   static const Color darkSurface = Color(0xFF1C1C1C);
+  static const Color darkSurfaceAlt = Color(0xFF1A1A1A);
   static const Color darkBorder = Color(0xFF333333);
   static const Color darkMuted = Color(0xFF9A9A9A);
+  static const Color darkSubtleText = Color(0xFFAAAAAA);
+  static const Color splashDarkBg = Color(0xFF130600);
+  static const Color darkWarmBottom = Color(0xFF120D02);
+  static const Color darkWarmCard = Color(0xFF302919);
+  static const Color darkWarmDisabled = Color(0xFF211F1A);
+  static const Color darkGold = Color(0xFFC49A2A);
+  static const Color goldTintBorder = Color(0xFFE8D7AA);
+  static const Color lightMutedBorder = Color(0xFFCCCCCC);
+  static const Color overlayScrimLight = Color(0x66000000);
+  static const Color overlayScrimDark = Color(0x99000000);
+  static const Color shadowDark = Color(0x30000000);
 }
 
 /// Standard SportsZ Typography specs (Inter font family)
@@ -194,10 +228,11 @@ class AppTheme {
       onError: Colors.white,
     );
 
-    OutlineInputBorder inputBorder(Color c, {double w = 1.0}) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(radius),
-      borderSide: BorderSide(color: c, width: w),
-    );
+    OutlineInputBorder inputBorder(Color c, {double w = 1.0}) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radius),
+          borderSide: BorderSide(color: c, width: w),
+        );
 
     return ThemeData(
       useMaterial3: true,
@@ -291,7 +326,10 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 15,
+        ),
         hintStyle: const TextStyle(
           fontFamily: AppTypography.fontFamily,
           color: AppColors.textMuted,
@@ -392,10 +430,11 @@ class AppTheme {
       error: AppColors.error,
     );
 
-    OutlineInputBorder inputBorder(Color c, {double w = 1}) => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(radius),
-      borderSide: BorderSide(color: c, width: w),
-    );
+    OutlineInputBorder inputBorder(Color c, {double w = 1}) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(radius),
+          borderSide: BorderSide(color: c, width: w),
+        );
 
     return ThemeData(
       useMaterial3: true,

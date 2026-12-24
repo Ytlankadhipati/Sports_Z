@@ -182,3 +182,35 @@ def test_devtools_hidden_when_disabled(monkeypatch):
     assert e.value.status_code == 404
     monkeypatch.setenv("DEV_TOOLS_ENABLED", "true")
     assert dev_tools_enabled()
+
+
+def test_connection_by_sportsz_id_and_privacy(api, monkeypatch):
+    client, ids, *_ = api
+    fake_col = mongomock.MongoClient()["t"]["sports_ids"]
+    fake_col.insert_many([
+        {"sportsz_id": "SZ-ATH1-0001", "user_id": ids["ATHLETE_1"]},
+        {"sportsz_id": "SZ-RECR-0002", "user_id": ids["RECR_V"]},
+        {"sportsz_id": "SZ-COACH-0003", "user_id": ids["COACH_V"]},
+    ])
+    fake_db_mod = types.ModuleType("app.core.database")
+    fake_db_mod.sports_ids_collection = fake_col
+    monkeypatch.setitem(sys.modules, "app.core.database", fake_db_mod)
+
+    # 1. Valid SportsZ ID (case-insensitive)
+    ok = client.post("/v1/connections", json={"target_user_id": "sz-coach-0003"}, headers=H("ATHLETE_1"))
+    assert ok.status_code == 201 and ok.json()["data"]["status"] == "requested"
+
+    # 2. Unknown SportsZ ID -> 404
+    unknown = client.post("/v1/connections", json={"target_user_id": "SZ-UNKNOWN-999"}, headers=H("ATHLETE_1"))
+    assert unknown.status_code == 404 and unknown.json()["error"]["code"] == "NOT_FOUND"
+
+    # 3. Own SportsZ ID -> 422
+    own = client.post("/v1/connections", json={"target_user_id": "SZ-ATH1-0001"}, headers=H("ATHLETE_1"))
+    assert own.status_code == 422 and own.json()["error"]["code"] == "VALIDATION_ERROR"
+
+    # 4. Blocked user via SportsZ ID -> identical 404 to unknown (no existence leak)
+    client.post("/v1/connections/block", json={"target_user_id": ids["ATHLETE_1"]}, headers=H("RECR_V"))
+    blocked = client.post("/v1/connections", json={"target_user_id": "SZ-RECR-0002"}, headers=H("ATHLETE_1"))
+    assert blocked.status_code == 404
+    assert blocked.json()["error"]["code"] == unknown.json()["error"]["code"]
+    assert blocked.json()["error"]["message"] == unknown.json()["error"]["message"]

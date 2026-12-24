@@ -7,9 +7,9 @@ import 'package:sports_z/features/opportunities/presentation/controllers/opportu
 import 'package:sports_z/shared/theme/app_theme.dart';
 
 const _bgTop = AppColors.mustard900;
-const _bgBottom = Color(0xFF120D02);
-const _okColor = Color(0xFF5CD68A);
-const _badColor = Color(0xFFFF8A80);
+const _bgBottom = AppColors.darkWarmBottom;
+const _okColor = AppColors.statusOkBright;
+const _badColor = AppColors.statusErrorBright;
 
 class OpportunitiesScreen extends ConsumerStatefulWidget {
   const OpportunitiesScreen({super.key});
@@ -36,10 +36,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
     ref.read(opportunitiesControllerProvider.notifier).load(status: 'open');
     _scroll.addListener(() {
       if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 200) {
-        ref.read(opportunitiesControllerProvider.notifier).loadMore(
-          status: 'open',
-          type: ref.read(opportunityTypeProvider),
-        );
+        ref
+            .read(opportunitiesControllerProvider.notifier)
+            .loadMore(status: 'open', type: ref.read(opportunityTypeProvider));
       }
     });
   }
@@ -52,10 +51,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
 
   void _setType(String? type) {
     ref.read(opportunityTypeProvider.notifier).select(type);
-    ref.read(opportunitiesControllerProvider.notifier).load(
-      status: 'open',
-      type: type,
-    );
+    ref
+        .read(opportunitiesControllerProvider.notifier)
+        .load(status: 'open', type: type);
   }
 
   void _openDetail(Opportunity item) {
@@ -133,8 +131,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () =>
-                    ref.read(opportunitiesControllerProvider.notifier).refresh(
+                onPressed: () => ref
+                    .read(opportunitiesControllerProvider.notifier)
+                    .refresh(
                       status: 'open',
                       type: ref.read(opportunityTypeProvider),
                     ),
@@ -149,10 +148,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
     if (data.items.isEmpty) {
       return RefreshIndicator(
         color: AppColors.gold,
-        onRefresh: () => ref.read(opportunitiesControllerProvider.notifier).refresh(
-          status: 'open',
-          type: ref.read(opportunityTypeProvider),
-        ),
+        onRefresh: () => ref
+            .read(opportunitiesControllerProvider.notifier)
+            .refresh(status: 'open', type: ref.read(opportunityTypeProvider)),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           children: const [
@@ -170,10 +168,9 @@ class _OpportunitiesScreenState extends ConsumerState<OpportunitiesScreen> {
     return RefreshIndicator(
       color: AppColors.gold,
       backgroundColor: AppColors.mustard800,
-      onRefresh: () => ref.read(opportunitiesControllerProvider.notifier).refresh(
-        status: 'open',
-        type: ref.read(opportunityTypeProvider),
-      ),
+      onRefresh: () => ref
+          .read(opportunitiesControllerProvider.notifier)
+          .refresh(status: 'open', type: ref.read(opportunityTypeProvider)),
       child: ListView.separated(
         controller: _scroll,
         physics: const AlwaysScrollableScrollPhysics(),
@@ -227,7 +224,11 @@ class _Header extends StatelessWidget {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0x66000000), Color(0x99000000), _bgTop],
+                colors: [
+                  AppColors.overlayScrimLight,
+                  AppColors.overlayScrimDark,
+                  _bgTop,
+                ],
               ),
             ),
           ),

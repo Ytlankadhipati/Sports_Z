@@ -76,6 +76,16 @@ def test_public_page_needs_no_authentication(client, db):
     assert r.status_code == 200
 
 
+def test_photo_toggle_hides_photo_url_when_disabled(client, db):
+    db["state"]["profile"] = {
+        **FULL_PROFILE,
+        "privacy": {"field_overrides": {"photo": False}},
+    }
+    data = client.get(f"/v1/id/{GOOD_ID}").json()["data"]
+    assert data["photo_url"] is None
+    assert data["full_name"] == "Ayush Awasthi G"
+
+
 def test_response_keys_are_exactly_the_whitelist(client, db):
     body = client.get(f"/v1/id/{GOOD_ID}").json()
     assert set(body.keys()) == {"data", "meta"}

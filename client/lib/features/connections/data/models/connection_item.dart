@@ -17,7 +17,8 @@ class ConnectionItem {
   final bool blockedByMe;
   final String? note;
 
-  bool get isIncomingRequest => status == 'requested' && direction == 'incoming';
+  bool get isIncomingRequest =>
+      status == 'requested' && direction == 'incoming';
   bool get isSentRequest => status == 'requested' && direction == 'outgoing';
 
   factory ConnectionItem.fromJson(Map<String, dynamic> json) => ConnectionItem(

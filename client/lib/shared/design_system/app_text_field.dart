@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
@@ -58,7 +59,9 @@ class AppTextField extends StatelessWidget {
             errorText: errorText,
             suffixIcon: suffix,
             counterText: '',
-            fillColor: enabled ? AppColors.background : AppColors.backgroundSecondary,
+            fillColor: enabled
+                ? AppColors.background
+                : AppColors.backgroundSecondary,
           ),
         ),
         if (helper != null && errorText == null) ...[

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../../core/deeplink/deeplink_router.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_typography.dart';
@@ -17,7 +18,11 @@ Future<void> showAddSheet(BuildContext context) {
       return SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(
-              AppSpacing.l, 0, AppSpacing.l, AppSpacing.xxl),
+            AppSpacing.l,
+            0,
+            AppSpacing.l,
+            AppSpacing.xxl,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,

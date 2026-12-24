@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../shared/theme/app_theme.dart';
 import '../../../privacy_access/presentation/screens/privacy_center_screen.dart';
 import '../controllers/account_controller.dart';
+import 'security_screen.dart';
 
 /// ST02 — Account information.
 ///
@@ -288,29 +289,41 @@ class _AccountContent extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  // ST03 (Security) is not built yet, so this row is a
-                  // non-interactive placeholder rather than a dead link.
-                  const _Card(
-                    child: Row(
-                      children: [
-                        _IconBadge(icon: Icons.verified_user_outlined),
-                        SizedBox(width: 14),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text('Security', style: AppTypography.h4),
-                              SizedBox(height: 2),
-                              Text(
-                                'Methods, sessions and devices',
-                                style: AppTypography.bodyMedium,
-                              ),
-                            ],
-                          ),
+                  InkWell(
+                    borderRadius: BorderRadius.circular(16),
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const SecurityScreen(),
                         ),
-                        SizedBox(width: 8),
-                        Text('Coming soon', style: AppTypography.bodySmall),
-                      ],
+                      );
+                    },
+                    child: const _Card(
+                      child: Row(
+                        children: [
+                          _IconBadge(icon: Icons.verified_user_outlined),
+                          SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('Security', style: AppTypography.h4),
+                                SizedBox(height: 2),
+                                Text(
+                                  'Methods, sessions and devices',
+                                  style: AppTypography.bodyMedium,
+                                ),
+                              ],
+                            ),
+                          ),
+                          Icon(
+                            Icons.arrow_forward_ios,
+                            size: 14,
+                            color: AppColors.textMuted,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

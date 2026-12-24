@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_typography.dart';
 import '../../shared/design_system/app_button.dart';
@@ -35,7 +36,10 @@ class _DesignPreviewScreenState extends State<DesignPreviewScreen> {
           const SizedBox(height: AppSpacing.s),
           const AppButton('Tertiary', variant: AppButtonVariant.tertiary),
           const SizedBox(height: AppSpacing.s),
-          const AppButton('Delete account', variant: AppButtonVariant.destructive),
+          const AppButton(
+            'Delete account',
+            variant: AppButtonVariant.destructive,
+          ),
           const SizedBox(height: AppSpacing.s),
           const AppButton('Loading', loading: true, onPressed: null),
           const SizedBox(height: AppSpacing.xxl),
@@ -68,23 +72,45 @@ class _DesignPreviewScreenState extends State<DesignPreviewScreen> {
             ],
           ),
           const SizedBox(height: AppSpacing.xxl),
-          Wrap(spacing: 8, runSpacing: 8, children: [
-            for (final s in VerificationState.values) VerificationBadge(s),
-          ]),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final s in VerificationState.values) VerificationBadge(s),
+            ],
+          ),
           const SizedBox(height: AppSpacing.xxl),
           AppCard(
-            child: Column(children: [
-              SettingsRow(
-                icon: Icons.notifications_outlined,
-                title: 'Push notifications',
-                subtitle: 'Updates about your activity',
-                trailing: Switch(value: _toggle, onChanged: (v) => setState(() => _toggle = v)),
-              ),
-              const Divider(),
-              SettingsRow(icon: Icons.lock_outline, title: 'Security', onTap: () {}),
-              const Divider(),
-              SettingsRow(icon: Icons.delete_outline, title: 'Delete account', destructive: true, onTap: () {}),
-            ]),
+            child: Column(
+              children: [
+                SettingsRow(
+                  icon: Icons.notifications_outlined,
+                  title: 'Push notifications',
+                  subtitle: 'Updates about your activity',
+                  trailing: Switch(
+                    value: _toggle,
+                    onChanged: (v) => setState(() => _toggle = v),
+                  ),
+                ),
+                const Divider(),
+                SettingsRow(
+                  icon: Icons.lock_outline,
+                  title: 'Security',
+                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Design preview only')),
+                  ),
+                ),
+                const Divider(),
+                SettingsRow(
+                  icon: Icons.delete_outline,
+                  title: 'Delete account',
+                  destructive: true,
+                  onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Design preview only')),
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),

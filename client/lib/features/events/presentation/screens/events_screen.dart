@@ -31,14 +31,14 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
   @override
   void initState() {
     super.initState();
-    ref.read(eventsControllerProvider.notifier).load(
-      status: ref.read(eventStatusProvider),
-    );
+    ref
+        .read(eventsControllerProvider.notifier)
+        .load(status: ref.read(eventStatusProvider));
     _scroll.addListener(() {
       if (_scroll.position.pixels >= _scroll.position.maxScrollExtent - 200) {
-        ref.read(eventsControllerProvider.notifier).loadMore(
-          status: ref.read(eventStatusProvider),
-        );
+        ref
+            .read(eventsControllerProvider.notifier)
+            .loadMore(status: ref.read(eventStatusProvider));
       }
     });
   }
@@ -125,10 +125,9 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
               ),
               const SizedBox(height: 16),
               ElevatedButton(
-                onPressed: () =>
-                    ref.read(eventsControllerProvider.notifier).refresh(
-                      status: ref.read(eventStatusProvider),
-                    ),
+                onPressed: () => ref
+                    .read(eventsControllerProvider.notifier)
+                    .refresh(status: ref.read(eventStatusProvider)),
                 child: const Text('Retry'),
               ),
             ],
@@ -140,15 +139,18 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     if (data.items.isEmpty) {
       return RefreshIndicator(
         color: AppColors.gold,
-        onRefresh: () => ref.read(eventsControllerProvider.notifier).refresh(
-          status: ref.read(eventStatusProvider),
-        ),
+        onRefresh: () => ref
+            .read(eventsControllerProvider.notifier)
+            .refresh(status: ref.read(eventStatusProvider)),
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
           children: const [
             SizedBox(height: 180),
             Center(
-              child: Text('No events found', style: TextStyle(color: Colors.white70)),
+              child: Text(
+                'No events found',
+                style: TextStyle(color: Colors.white70),
+              ),
             ),
           ],
         ),
@@ -157,9 +159,9 @@ class _EventsScreenState extends ConsumerState<EventsScreen> {
     return RefreshIndicator(
       color: AppColors.gold,
       backgroundColor: AppColors.mustard800,
-      onRefresh: () => ref.read(eventsControllerProvider.notifier).refresh(
-        status: ref.read(eventStatusProvider),
-      ),
+      onRefresh: () => ref
+          .read(eventsControllerProvider.notifier)
+          .refresh(status: ref.read(eventStatusProvider)),
       child: ListView.separated(
         controller: _scroll,
         physics: const AlwaysScrollableScrollPhysics(),

@@ -40,12 +40,25 @@ def _statuses(value: str | None) -> list[str] | None:
     return [s for s in (value or "").split(",") if s] or None
 
 
+def _resolve_target_id(raw_id: str) -> str:
+    """Resolve a SportsZ ID (e.g. SZ-XXXX-XXXX) to internal user_id if needed."""
+    cleaned = raw_id.strip()
+    if len(cleaned) == 24:
+        return cleaned
+    from app.core.database import sports_ids_collection
+    identity = sports_ids_collection.find_one({"sportsz_id": cleaned.upper()})
+    if identity and identity.get("user_id"):
+        return str(identity["user_id"])
+    return cleaned
+
+
 # ---------------- connections (C01, C02, PR09) ----------------
 @router.post("/connections", status_code=201)
 def create_connection(body: ConnectionCreate, request: Request,
                       viewer: ViewerContext = Depends(get_viewer_context),
                       c: M4Container = Depends(get_container)):
-    data = _run(c.connections.request, viewer, body.target_user_id, body.note)
+    target_id = _resolve_target_id(body.target_user_id)
+    data = _run(c.connections.request, viewer, target_id, body.note)
     return success_response(data, request_id=_rid(request))
 
 

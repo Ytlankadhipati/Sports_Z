@@ -7,6 +7,7 @@ import '../../data/datasources/auth_service.dart';
 import '../controllers/auth_controller.dart';
 import '../../../profile/presentation/controllers/profile_controller.dart';
 import '../../../../core/network/api_exception.dart';
+import '../../../../shared/theme/app_theme.dart';
 import '../../../onboarding/presentation/screens/onboarding_screen.dart';
 import 'home_screen.dart';
 import 'role_selection_screen.dart';
@@ -126,7 +127,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         statusBarColor: Colors.transparent,
       ),
       child: Scaffold(
-        backgroundColor: const Color(0xFF130600),
+        backgroundColor: AppColors.splashDarkBg,
         body: SizedBox.expand(
           child: Image.asset('assets/images/splash_bg.jpg', fit: BoxFit.cover),
         ),

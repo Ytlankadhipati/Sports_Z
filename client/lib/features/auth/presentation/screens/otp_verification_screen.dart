@@ -91,7 +91,10 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
               ),
               const SizedBox(height: 12),
               const Center(
-                child: SportsZLogo(size: 26, taglineColor: AppColors.textSecondary),
+                child: SportsZLogo(
+                  size: 26,
+                  taglineColor: AppColors.textSecondary,
+                ),
               ),
               const SizedBox(height: 32),
               const Text(
@@ -143,7 +146,10 @@ class _OTPVerificationScreenState extends State<OTPVerificationScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
-                    borderSide: const BorderSide(color: AppColors.gold, width: 1.5),
+                    borderSide: const BorderSide(
+                      color: AppColors.gold,
+                      width: 1.5,
+                    ),
                   ),
                   counterText: '',
                 ),

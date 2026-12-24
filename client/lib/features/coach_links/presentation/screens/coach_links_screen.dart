@@ -147,8 +147,7 @@ class _CoachLinksScreenState extends ConsumerState<CoachLinksScreen> {
                   );
                 }
                 return RefreshIndicator(
-                  onRefresh: () async =>
-                      ref.refresh(coachLinksProvider.future),
+                  onRefresh: () async => ref.refresh(coachLinksProvider.future),
                   child: ListView.builder(
                     itemCount: shown.length,
                     itemBuilder: (_, i) => _tile(shown[i]),

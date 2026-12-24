@@ -26,7 +26,8 @@ class AccessGrantItem {
   /// Someone asked me for access and I have not answered yet.
   bool get needsMyDecision => iAmOwner && status == 'requested';
 
-  bool get canRevoke => iAmOwner && (status == 'active' || status == 'requested');
+  bool get canRevoke =>
+      iAmOwner && (status == 'active' || status == 'requested');
 
   factory AccessGrantItem.fromJson(Map<String, dynamic> json) =>
       AccessGrantItem(
