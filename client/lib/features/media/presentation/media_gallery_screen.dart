@@ -15,35 +15,10 @@ class MediaGalleryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => M5RecordsScreen(
+    kind: 'media',
     title: 'Media & Evidence',
     repository: repository,
-    icon: Icons.videocam_outlined,
-    emptyText: 'No media or evidence uploaded yet.',
-    addLabel: 'Upload Media',
     openAddOnStart: openAddOnStart,
     load: (repo) => repo.media(),
-    subtitleBuilder: (row) =>
-        '${row['content_type'] ?? 'media'} • ${row['status'] ?? ''}',
-    onAdd: (ctx, repo) => _showUploadDialog(ctx),
-    onDelete: (repo, row) => repo.deleteMedia('${row['public_id']}'),
   );
-
-  Future<bool> _showUploadDialog(BuildContext context) async {
-    await showDialog<void>(
-      context: context,
-      builder: (dlgCtx) => AlertDialog(
-        title: const Text('Upload Media'),
-        content: const Text(
-          'Select a photo or video from your device to attach as evidence.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dlgCtx),
-            child: const Text('Close'),
-          ),
-        ],
-      ),
-    );
-    return false;
-  }
 }

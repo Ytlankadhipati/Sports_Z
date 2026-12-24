@@ -63,7 +63,7 @@ paths:
   /me/documents:
     get: {summary: List own documents, responses: {'200': {description: Documents}}}
   /verification:
-    post: {summary: Submit verification request, one open request per user/domain, responses: {'201': {description: Request}}}
+    post: {summary: Submit verification request, one open request per user/domain/target, responses: {'201': {description: Request}}}
   /me/verification:
     get: {summary: List own verification requests, responses: {'200': {description: Requests}}}
   /me/verification/{public_id}/resubmit:

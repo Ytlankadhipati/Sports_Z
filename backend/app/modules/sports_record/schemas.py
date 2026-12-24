@@ -3,7 +3,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 class StrictModel(BaseModel):
-    model_config=ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config=ConfigDict(extra="forbid", str_strip_whitespace=True, allow_inf_nan=False)
 class PerformanceCreate(StrictModel):
     sport_id:str=Field(min_length=1,max_length=80)
     metric_key:str=Field(min_length=1,max_length=100,pattern=r"^[a-zA-Z0-9_.-]+$")
@@ -41,5 +41,13 @@ class VerificationCreate(StrictModel):
     document_ids:list[str]=Field(default_factory=list,max_length=10)
     note:str|None=Field(default=None,max_length=1000)
 class VerificationDecision(StrictModel):
-    decision:Literal["verified","rejected","needs_info","revoked"]
+    decision:Literal["in_review","verified","rejected","needs_info","revoked"]
     reason:str=Field(min_length=3,max_length=1000)
+
+class AssetPatch(StrictModel):
+    title:str|None=Field(default=None,max_length=160)
+    description:str|None=Field(default=None,max_length=1500)
+
+class VerificationResubmit(StrictModel):
+    document_ids:list[str]|None=Field(default=None,max_length=10)
+    note:str|None=Field(default=None,max_length=1000)

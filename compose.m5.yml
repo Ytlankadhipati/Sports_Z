@@ -1,0 +1,28 @@
+# Local developer infrastructure only; do not expose to a network.
+services:
+  mongo:
+    image: mongo:7
+    command: ['mongod', '--replSet', 'rs0', '--bind_ip_all']
+    ports: ['127.0.0.1:27017:27017']
+    volumes: ['m5_mongo:/data/db']
+    healthcheck:
+      test: ['CMD-SHELL', 'mongosh --quiet --eval "try { rs.status().ok } catch(e) { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"localhost:27017\"}]}) }"']
+      interval: 10s
+      timeout: 10s
+      retries: 12
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: ${M5_MINIO_ACCESS_KEY:?Set M5_MINIO_ACCESS_KEY in your shell}
+      MINIO_ROOT_PASSWORD: ${M5_MINIO_SECRET_KEY:?Set M5_MINIO_SECRET_KEY in your shell}
+    ports: ['127.0.0.1:9000:9000','127.0.0.1:9001:9001']
+    volumes: ['m5_minio:/data']
+  clamav:
+    image: clamav/clamav:stable
+    ports: ['127.0.0.1:3310:3310']
+    volumes: ['m5_clamav:/var/lib/clamav']
+volumes:
+  m5_mongo:
+  m5_minio:
+  m5_clamav:
