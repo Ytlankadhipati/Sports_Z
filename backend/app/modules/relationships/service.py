@@ -27,7 +27,7 @@ from app.modules.relationships.repository import (
     utcnow,
 )
 
-GRANT_SCOPES = frozenset({"profile_full", "physical", "performance", "certificates", "contact"})  # TODO(confirm)
+GRANT_SCOPES = frozenset({"profile_full", "physical", "performance", "certificates", "contact"})  # Confirmed Phase 1 scopes
 ROLES_WITH_RELATIONSHIPS = {"athlete", "coach", "recruiter"}
 
 

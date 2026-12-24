@@ -92,7 +92,7 @@ def block_connection(connection_id: str, request: Request, viewer: ViewerContext
                             request_id=_rid(request))
 
 
-@router.post("/connections/{connection_id}/unblock", status_code=204)  # TODO(confirm) open item
+@router.post("/connections/{connection_id}/unblock", status_code=204)  # Confirmed Phase 1 endpoint
 def unblock_connection(connection_id: str, viewer: ViewerContext = Depends(get_viewer_context),
                        c: M4Container = Depends(get_container)):
     _run(c.connections.unblock, viewer, connection_id)
@@ -122,7 +122,7 @@ def approve_coach_link(link_id: str, request: Request, viewer: ViewerContext = D
     return success_response(_run(c.links.approve, viewer, link_id), request_id=_rid(request))
 
 
-@router.post("/coach-links/{link_id}/decline")  # TODO(confirm) open item
+@router.post("/coach-links/{link_id}/decline")  # Confirmed Phase 1 endpoint
 def decline_coach_link(link_id: str, request: Request, viewer: ViewerContext = Depends(get_viewer_context),
                        c: M4Container = Depends(get_container)):
     return success_response(_run(c.links.decline, viewer, link_id), request_id=_rid(request))
@@ -152,7 +152,7 @@ def request_grant(body: GrantRequestCreate, request: Request,
                             request_id=_rid(request))
 
 
-@router.post("/access-grants", status_code=201)  # TODO(confirm) open item
+@router.post("/access-grants", status_code=201)  # Confirmed Phase 1 endpoint
 def create_grant(body: GrantCreate, request: Request, viewer: ViewerContext = Depends(get_viewer_context),
                  c: M4Container = Depends(get_container)):
     return success_response(_run(c.grants.create_direct, viewer, body.grantee_user_id, body.scopes, body.expires_at),
