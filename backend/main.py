@@ -15,8 +15,12 @@ from app.modules.identity import sportsz_id_router
 from app.modules.identity import public_id_router
 from app.modules.identity import athlete_viewer_router
 from app.modules.opportunities import router as opportunities_router
+from app.modules.opportunities import m3_completion as opportunities_m3_router
 from app.modules.events import router as events_router
 from app.modules.discovery import router as saved_router
+from app.modules.discovery import search_router as explore_search_router
+from app.modules.recognition import router as recognition_router
+from app.modules.recognition.repository import ensure_indexes as ensure_recognition_indexes
 from app.modules.events.repository import ensure_indexes as ensure_event_indexes
 from app.modules.discovery.repository import ensure_indexes as ensure_saved_indexes
 from app.modules.relationships import router as relationships_router
@@ -43,6 +47,8 @@ async def lifespan(_: FastAPI):
     ensure_m5_indexes()
     ensure_notification_indexes()
     ensure_m2_indexes()
+    ensure_recognition_indexes()
+    opportunities_m3_router.ensure_indexes()
     yield
 
 
@@ -79,8 +85,11 @@ app.include_router(sportsz_id_router.router)
 app.include_router(public_id_router.router)
 app.include_router(athlete_viewer_router.router)
 app.include_router(opportunities_router.router)
+app.include_router(opportunities_m3_router.router)
 app.include_router(events_router.router)
 app.include_router(saved_router.router)
+app.include_router(explore_search_router.router)
+app.include_router(recognition_router.router)
 app.include_router(relationships_router.router)
 app.include_router(messaging_router.router)
 app.include_router(sports_record_router.router)
