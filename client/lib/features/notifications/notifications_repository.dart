@@ -1,46 +1,46 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import '../../core/api/api_page.dart';
 import '../../core/network/dio_client.dart';
 import 'models/notification_item.dart';
 
-class NotificationsPage {
-  final List<NotificationItem> data;
-  final String? nextCursor;
-  const NotificationsPage(this.data, this.nextCursor);
-}
+/// Paths are relative to DioClient's baseUrl. If that baseUrl does not already
+/// end in /v1, change [_prefix] to '/v1'.
+const _prefix = '';
 
 class NotificationsRepository {
   final Dio _dio;
-  NotificationsRepository(this._dio);
+  NotificationsRepository([Dio? dio]) : _dio = dio ?? DioClient.instance.dio;
 
-  Future<NotificationsPage> list({String? cursor}) async {
+  Future<ApiPage<List<NotificationItem>>> list({String? cursor}) async {
     try {
-      final r = await _dio.get<Map<String, dynamic>>(
-        '/me/notifications',
+      final r = await _dio.get(
+        '$_prefix/me/notifications',
         queryParameters: {'cursor': ?cursor},
       );
-      final body = r.data ?? const <String, dynamic>{};
-      final raw = body['data'] as List? ?? const [];
-      final items = raw
-          .map((e) => NotificationItem.fromJson(e as Map<String, dynamic>))
+      final p = ApiPage.fromResponse(r);
+      final items = ((p.data as List?) ?? const [])
+          .map(
+            (e) => NotificationItem.fromJson(Map<String, dynamic>.from(e as Map)),
+          )
           .toList();
-      final meta = body['meta'] as Map<String, dynamic>?;
-      return NotificationsPage(items, meta?['next_cursor'] as String?);
+      return ApiPage(items, p.nextCursor);
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
-        return const NotificationsPage([], null);
+        return ApiPage(const [], null);
       }
       rethrow;
     }
   }
 
-  Future<void> markRead(String id) =>
-      _dio.patch<void>('/me/notifications/$id/read');
+  Future<void> markRead(String id) async {
+    await _dio.patch('$_prefix/me/notifications/$id/read');
+  }
 
-  Future<void> markAllRead() => _dio.patch<void>('/me/notifications/read-all');
+  Future<void> markAllRead() async {
+    await _dio.patch('$_prefix/me/notifications/read-all');
+  }
 }
 
-final notificationsRepositoryProvider = Provider(
-  (ref) => NotificationsRepository(DioClient.instance.dio),
-);
+final notificationsRepositoryProvider =
+    Provider((ref) => NotificationsRepository());

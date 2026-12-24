@@ -74,7 +74,9 @@ class HomeUpcomingItem {
     id: j['id'] as String,
     isEvent: (j['kind'] as String?) != 'opportunity',
     title: j['title'] as String? ?? '',
-    startsAt: DateTime.tryParse(j['starts_at'] ?? ''),
+    startsAt: DateTime.tryParse(
+      (j['starts_at'] ?? j['deadline'] ?? '') as String,
+    ),
     location: j['location'] as String?,
   );
 }

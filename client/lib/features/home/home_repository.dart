@@ -1,23 +1,29 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import '../../core/api/api_page.dart';
 import '../../core/network/dio_client.dart';
 import 'models/home_data.dart';
 
+/// Paths are relative to DioClient's baseUrl. If that baseUrl does not already
+/// end in /v1, change [_prefix] to '/v1'.
+const _prefix = '';
+
 class HomeRepository {
   final Dio _dio;
-  HomeRepository(this._dio);
+  HomeRepository([Dio? dio]) : _dio = dio ?? DioClient.instance.dio;
 
   Future<HomeData> fetch() async {
-    const useMock = bool.fromEnvironment('USE_MOCK_HOME', defaultValue: false);
-    if (useMock) {
+    // DEV ONLY: Enable mock data with --dart-define=USE_MOCK_HOME=true.
+    if (const bool.fromEnvironment('USE_MOCK_HOME')) {
       await Future<void>.delayed(const Duration(milliseconds: 600));
       return HomeData.fromJson(_mock);
     }
     try {
-      final r = await _dio.get<Map<String, dynamic>>('/me/home');
-      final data = r.data?['data'] as Map<String, dynamic>? ?? const {};
-      return HomeData.fromJson(data);
+      final r = await _dio.get('$_prefix/me/home');
+      final page = ApiPage.fromResponse(r);
+      return HomeData.fromJson(
+        Map<String, dynamic>.from((page.data as Map?) ?? const {}),
+      );
     } on DioException catch (e) {
       if (e.response?.statusCode == 404) {
         return _composeFromLiveEndpoints();
@@ -83,9 +89,7 @@ class HomeRepository {
   }
 }
 
-final homeRepositoryProvider = Provider(
-  (ref) => HomeRepository(DioClient.instance.dio),
-);
+final homeRepositoryProvider = Provider((ref) => HomeRepository());
 
 final _mock = <String, dynamic>{
   'profile': {
@@ -129,7 +133,7 @@ final _mock = <String, dynamic>{
       'id': 'o1',
       'kind': 'opportunity',
       'title': 'Academy scholarship intake',
-      'starts_at': '2026-12-01T00:00:00Z',
+      'deadline': '2026-12-01T00:00:00Z',
       'location': null,
     },
   ],
