@@ -121,3 +121,23 @@ def list_my_registrations(
         "data": items,
         "meta": {"next_cursor": next_cursor, "request_id": request.state.request_id},
     }
+
+
+@router.get("/events/{public_id}/results")
+def get_event_results(
+    public_id: str,
+    request: Request,
+    current_user: dict = Depends(get_current_athlete),
+):
+    item = service.get_event(public_id, current_user["user_id"], False)
+    if item is None:
+        raise _error(404, "NOT_FOUND", "Event not found")
+    return {
+        "data": {
+            "event_id": public_id,
+            "title": item.get("title", ""),
+            "status": item.get("status", "upcoming"),
+            "results": item.get("results") or [],
+        },
+        "meta": {"next_cursor": None, "request_id": request.state.request_id},
+    }
