@@ -16,6 +16,7 @@ def ensure_indexes() -> None:
     notifications_collection.create_index(
         [("public_id", 1)],
         unique=True,
+        partialFilterExpression={"public_id": {"$type": "string"}},
         name="uq_notifications_public_id",
     )
 
