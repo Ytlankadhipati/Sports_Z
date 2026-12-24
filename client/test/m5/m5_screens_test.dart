@@ -14,10 +14,19 @@ class _FakeM5Repository extends M5Repository {
   final List<Map<String, dynamic>> perfRows = [
     {
       'public_id': 'perf-1',
+      'sport_id': 'athletics',
       'metric_key': 'sprint_100m',
       'value': 11.2,
       'unit': 'sec',
       'verification_status': 'verified',
+    },
+    {
+      'public_id': 'perf-2',
+      'sport_id': 'athletics',
+      'metric_key': 'long_jump',
+      'value': 6.4,
+      'unit': 'm',
+      'verification_status': 'pending',
     },
   ];
   final List<Map<String, dynamic>> achievementRows = [
@@ -33,7 +42,7 @@ class _FakeM5Repository extends M5Repository {
       'public_id': 'med-1',
       'filename': 'sprint_clip.mp4',
       'content_type': 'video/mp4',
-      'status': 'uploaded',
+      'status': 'ready',
     },
   ];
   final List<Map<String, dynamic>> documentRows = [
@@ -41,7 +50,7 @@ class _FakeM5Repository extends M5Repository {
       'public_id': 'doc-1',
       'filename': 'aadhaar_card.pdf',
       'content_type': 'application/pdf',
-      'status': 'uploaded',
+      'status': 'ready',
     },
   ];
   final List<Map<String, dynamic>> verificationRows = [
@@ -50,6 +59,10 @@ class _FakeM5Repository extends M5Repository {
       'domain': 'identity',
       'status': 'rejected',
       'note': 'Blur photo',
+      'document_ids': ['doc-1'],
+      'history': [
+        {'status': 'rejected', 'at': '2026-12-01', 'reason': 'Blur photo'},
+      ],
     },
   ];
 
@@ -99,16 +112,15 @@ class _FakeM5Repository extends M5Repository {
   Future<List<dynamic>> media() async => List<dynamic>.from(mediaRows);
 
   @override
-  Future<void> deleteMedia(String id) async {
-    mediaRows.removeWhere((e) => e['public_id'] == id);
-  }
-
-  @override
   Future<List<dynamic>> documents() async => List<dynamic>.from(documentRows);
 
   @override
-  Future<void> deleteDocument(String id) async {
-    documentRows.removeWhere((e) => e['public_id'] == id);
+  Future<void> deleteAsset(String kind, String id) async {
+    if (kind == 'media') {
+      mediaRows.removeWhere((e) => e['public_id'] == id);
+    } else {
+      documentRows.removeWhere((e) => e['public_id'] == id);
+    }
   }
 
   @override
@@ -127,18 +139,35 @@ class _FakeM5Repository extends M5Repository {
   }
 
   @override
-  Future<dynamic> resubmitVerification(String id) async {
+  Future<dynamic> resubmitVerification(
+    String id, [
+    Map<String, dynamic> body = const {},
+  ]) async {
     resubmitted = true;
     final idx = verificationRows.indexWhere((e) => e['public_id'] == id);
     if (idx != -1) verificationRows[idx]['status'] = 'pending';
     return verificationRows[idx];
+  }
+
+  @override
+  Future<Map<String, dynamic>> detail(String kind, String id) async {
+    final list = switch (kind) {
+      'performance' => perfRows,
+      'achievements' => achievementRows,
+      'media' => mediaRows,
+      'documents' => documentRows,
+      _ => verificationRows,
+    };
+    return Map<String, dynamic>.from(
+      list.firstWhere((e) => e['public_id'] == id),
+    );
   }
 }
 
 Widget _wrap(Widget child) => MaterialApp(home: child);
 
 void main() {
-  testWidgets('PerformanceScreen lists, adds, and deletes records', (
+  testWidgets('PerformanceScreen lists, adds, and deletes records via detail', (
     tester,
   ) async {
     final repo = _FakeM5Repository();
@@ -146,22 +175,29 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('sprint_100m'), findsOneWidget);
-    expect(find.text('11.2 sec • verified'), findsOneWidget);
+    expect(find.text('11.2 sec verified'), findsOneWidget);
 
-    await tester.tap(find.text('Add Record'));
+    await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byType(TextFormField).at(1), 'vertical_jump');
-    await tester.enterText(find.byType(TextFormField).at(2), '65');
-    await tester.enterText(find.byType(TextFormField).at(3), 'cm');
+    await tester.enterText(find.byType(TextField).at(0), 'athletics');
+    await tester.enterText(find.byType(TextField).at(1), 'vertical_jump');
+    await tester.enterText(find.byType(TextField).at(2), '65');
+    await tester.enterText(find.byType(TextField).at(3), 'cm');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
     expect(find.text('vertical_jump'), findsOneWidget);
 
-    await tester.tap(find.byIcon(Icons.delete_outline).first);
+    // Delete unverified record via detail screen
+    await tester.tap(find.text('long_jump'));
     await tester.pumpAndSettle();
-    expect(find.text('sprint_100m'), findsNothing);
+    await tester.ensureVisible(find.text('Delete'));
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(find.text('long_jump'), findsNothing);
   });
 
   testWidgets('AchievementsScreen lists and adds achievements', (tester) async {
@@ -171,19 +207,16 @@ void main() {
 
     expect(find.text('State Gold Medal'), findsOneWidget);
 
-    await tester.tap(find.text('Add Achievement'));
+    await tester.tap(find.text('Add'));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byType(TextFormField).first,
-      'National Qualifier',
-    );
+    await tester.enterText(find.byType(TextField).first, 'National Qualifier');
     await tester.tap(find.text('Save'));
     await tester.pumpAndSettle();
 
     expect(find.text('National Qualifier'), findsOneWidget);
   });
 
-  testWidgets('VerificationScreen supports resubmit and new request', (
+  testWidgets('VerificationScreen supports detail resubmit and new request', (
     tester,
   ) async {
     final repo = _FakeM5Repository();
@@ -191,49 +224,73 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('identity'), findsOneWidget);
-    expect(find.text('Resubmit'), findsOneWidget);
 
-    await tester.tap(find.text('Resubmit'));
+    await tester.tap(find.text('identity'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('V05 · Resubmit'));
+    expect(find.text('V05 · Resubmit'), findsOneWidget);
+
+    await tester.tap(find.text('V05 · Resubmit'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Submit for review'));
+    await tester.tap(find.text('Submit for review'));
     await tester.pumpAndSettle();
     expect(repo.resubmitted, isTrue);
 
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     await tester.tap(find.text('Request'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Submit'));
+    await tester.tap(find.text('aadhaar_card.pdf'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Submit for review'));
+    await tester.tap(find.text('Submit for review'));
     await tester.pumpAndSettle();
     expect(repo.verificationRows.length, 2);
   });
 
-  testWidgets(
-    'MediaGalleryScreen and DocumentsScreen render and delete items',
-    (tester) async {
-      final repo = _FakeM5Repository();
-      await tester.pumpWidget(_wrap(MediaGalleryScreen(repository: repo)));
-      await tester.pumpAndSettle();
-      expect(find.text('sprint_clip.mp4'), findsOneWidget);
+  testWidgets('MediaGalleryScreen and DocumentsScreen render and delete items', (
+    tester,
+  ) async {
+    final repo = _FakeM5Repository();
+    await tester.pumpWidget(_wrap(MediaGalleryScreen(repository: repo)));
+    await tester.pumpAndSettle();
+    expect(find.text('sprint_clip.mp4'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.delete_outline).first);
-      await tester.pumpAndSettle();
-      expect(find.text('sprint_clip.mp4'), findsNothing);
+    await tester.tap(find.text('sprint_clip.mp4'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Delete'));
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(find.text('sprint_clip.mp4'), findsNothing);
 
-      await tester.pumpWidget(_wrap(DocumentsScreen(repository: repo)));
-      await tester.pumpAndSettle();
-      expect(find.text('aadhaar_card.pdf'), findsOneWidget);
+    await tester.pumpWidget(_wrap(DocumentsScreen(repository: repo)));
+    await tester.pumpAndSettle();
+    expect(find.text('aadhaar_card.pdf'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.delete_outline).first);
-      await tester.pumpAndSettle();
-      expect(find.text('aadhaar_card.pdf'), findsNothing);
-    },
-  );
+    await tester.tap(find.text('aadhaar_card.pdf'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Delete'));
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Delete').last);
+    await tester.pumpAndSettle();
+    expect(find.text('aadhaar_card.pdf'), findsNothing);
+  });
 
-  testWidgets('openAddOnStart opens Add dialog directly', (tester) async {
+  testWidgets('openAddOnStart opens Add/Upload screen directly', (
+    tester,
+  ) async {
     final repo = _FakeM5Repository();
 
     await tester.pumpWidget(
       _wrap(PerformanceScreen(repository: repo, openAddOnStart: true)),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Add Performance Record'), findsOneWidget);
+    expect(find.text('Add performance'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
 
@@ -241,8 +298,7 @@ void main() {
       _wrap(AchievementsScreen(repository: repo, openAddOnStart: true)),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.text('Add Achievement'), findsWidgets);
+    expect(find.text('Add achievement'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
 
@@ -250,6 +306,6 @@ void main() {
       _wrap(MediaGalleryScreen(repository: repo, openAddOnStart: true)),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Upload Media'), findsWidgets);
+    expect(find.text('P18 · Upload media'), findsOneWidget);
   });
 }

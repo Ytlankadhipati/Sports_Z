@@ -22,6 +22,8 @@ def ensure_indexes():
     documents.create_index([("public_id", ASCENDING)], unique=True)
     verification_requests.create_index([("user_id", ASCENDING),("status", ASCENDING)])
     verification_requests.create_index([("public_id", ASCENDING)], unique=True)
+    verification_requests.create_index("open_key", unique=True, sparse=True)
+    performance_entries.create_index("idempotency_key", unique=True, sparse=True)
 
 def utcnow(): return datetime.now(timezone.utc)
 

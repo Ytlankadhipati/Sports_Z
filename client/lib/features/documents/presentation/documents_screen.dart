@@ -10,13 +10,9 @@ class DocumentsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => M5RecordsScreen(
+    kind: 'documents',
     title: 'My Documents',
     repository: repository,
-    icon: Icons.description_outlined,
-    emptyText: 'No documents uploaded yet.',
     load: (repo) => repo.documents(),
-    subtitleBuilder: (row) =>
-        '${row['content_type'] ?? 'document'} • ${row['status'] ?? ''}',
-    onDelete: (repo, row) => repo.deleteDocument('${row['public_id']}'),
   );
 }

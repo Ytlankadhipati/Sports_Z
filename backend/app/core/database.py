@@ -15,10 +15,10 @@ if not MONGO_DB_NAME:
     raise RuntimeError("MONGO_DB_NAME is not configured")
 
 
-client = MongoClient(
-    MONGO_URI,
-    tlsCAFile=certifi.where(),
-)
+# A local, non-TLS Mongo replica set is supported for M5 development.
+# Preserve CA verification for Atlas / explicit TLS deployments.
+use_tls = MONGO_URI.startswith("mongodb+srv://") or any(flag in MONGO_URI.lower() for flag in ("tls=true", "ssl=true"))
+client = MongoClient(MONGO_URI, **({"tlsCAFile": certifi.where()} if use_tls else {}))
 
 db = client[MONGO_DB_NAME]
 

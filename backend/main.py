@@ -24,6 +24,8 @@ from app.modules.messaging import router as messaging_router
 from app.devtools import router as devtools_router
 from app.modules.relationships.container import ensure_indexes as ensure_m4_indexes
 from app.modules.sports_record import router as sports_record_router
+from app.modules.evidence import router as evidence_router
+from app.modules.verification import router as verification_router
 from app.modules.sports_record.repository import ensure_indexes as ensure_m5_indexes
 
 
@@ -76,6 +78,8 @@ app.include_router(saved_router.router)
 app.include_router(relationships_router.router)
 app.include_router(messaging_router.router)
 app.include_router(sports_record_router.router)
+app.include_router(evidence_router.router)
+app.include_router(verification_router.router)
 if devtools_router.dev_tools_enabled():
     app.include_router(devtools_router.router)
 
