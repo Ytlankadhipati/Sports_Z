@@ -99,15 +99,22 @@ class ErrorView extends StatelessWidget {
   const ErrorView({super.key, this.error, this.onRetry});
 
   String get _message {
-    final e = apiExceptionFrom(error ?? Object());
-    if (e != null) {
-      if (e.code == 'connectionError' || e.code == 'network_error') {
+    final e = error;
+    if (e == null) return 'Please try again.';
+
+    final apiException = apiExceptionFrom(e);
+    if (apiException != null) {
+      if (apiException.code == 'connectionError' ||
+          apiException.code == 'network_error') {
         return 'Check your internet connection and try again.';
       }
-      if (e.statusCode == 401 || e.statusCode == 403) {
+      if (apiException.statusCode == 401 ||
+          apiException.statusCode == 403) {
         return 'You do not have access to this. Please sign in again.';
       }
-      if (e.message.isNotEmpty) return e.message;
+      if (apiException.message.isNotEmpty) {
+        return apiException.message;
+      }
     }
     return 'Please try again.';
   }

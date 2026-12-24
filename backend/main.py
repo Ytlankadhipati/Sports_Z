@@ -27,6 +27,8 @@ from app.modules.sports_record import router as sports_record_router
 from app.modules.evidence import router as evidence_router
 from app.modules.verification import router as verification_router
 from app.modules.sports_record.repository import ensure_indexes as ensure_m5_indexes
+from app.modules.home_notifications import router as home_notifications_router
+from app.modules.home_notifications.repository import ensure_indexes as ensure_notification_indexes
 
 
 @asynccontextmanager
@@ -37,6 +39,7 @@ async def lifespan(_: FastAPI):
     ensure_saved_indexes()
     ensure_m4_indexes()
     ensure_m5_indexes()
+    ensure_notification_indexes()
     yield
 
 
@@ -80,6 +83,7 @@ app.include_router(messaging_router.router)
 app.include_router(sports_record_router.router)
 app.include_router(evidence_router.router)
 app.include_router(verification_router.router)
+app.include_router(home_notifications_router.router)
 if devtools_router.dev_tools_enabled():
     app.include_router(devtools_router.router)
 

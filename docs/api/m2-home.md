@@ -9,10 +9,13 @@
   - Each top-level section may be `null` when its source failed. The screen renders the rest.
   - profile: {display_name, photo_url|null, sportsz_id, verification_status}
   - performance: {total, recent: [{id, sport, metric, value, unit|null, recorded_at, verification_status}]} (max 3)
-  - upcoming: [{id, kind: "event"|"opportunity", title, starts_at, location|null}] (max 3)
+  - upcoming: [{id, kind: "event"|"opportunity", title, starts_at|null, deadline|null, location|null}] (max 3)
   - links: {active, pending}
   - notifications: {unread}
-  - verification_status: pending | in_review | verified | rejected | needs_info | revoked
+  - Event items provide starts_at and deadline=null.
+  - Opportunity items provide deadline and starts_at=null.
+  - profile.verification_status: source account verification status, or null when unavailable.
+  - performance[].verification_status: source performance-record verification status, or null when unavailable.
 - ERRORS: 401, 500 (envelope: {error:{code,message,details[],request_id}})
 - COLLECTION: none (composed; stores nothing)
 - OWNER: M2
