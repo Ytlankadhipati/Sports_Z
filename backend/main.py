@@ -19,6 +19,8 @@ from app.modules.opportunities import m3_completion as opportunities_m3_router
 from app.modules.events import router as events_router
 from app.modules.discovery import router as saved_router
 from app.modules.discovery import search_router as explore_search_router
+from app.modules.discovery import directory_router
+from app.modules.discovery.directory_repository import ensure_directory_indexes
 from app.modules.recognition import router as recognition_router
 from app.modules.recognition.repository import ensure_indexes as ensure_recognition_indexes
 from app.modules.events.repository import ensure_indexes as ensure_event_indexes
@@ -43,6 +45,7 @@ async def lifespan(_: FastAPI):
     ensure_indexes()
     ensure_event_indexes()
     ensure_saved_indexes()
+    ensure_directory_indexes()
     ensure_m4_indexes()
     ensure_m5_indexes()
     ensure_notification_indexes()
@@ -89,6 +92,7 @@ app.include_router(opportunities_m3_router.router)
 app.include_router(events_router.router)
 app.include_router(saved_router.router)
 app.include_router(explore_search_router.router)
+app.include_router(directory_router.router)
 app.include_router(recognition_router.router)
 app.include_router(relationships_router.router)
 app.include_router(messaging_router.router)

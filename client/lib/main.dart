@@ -13,7 +13,9 @@ import 'features/auth/presentation/screens/splash_screen.dart';
 import 'features/b1/dashboard/screens/coach_dashboard_screen.dart';
 import 'features/documents/presentation/documents_screen.dart';
 import 'features/events/presentation/screens/events_screen.dart';
+import 'features/explore/presentation/coaches_list_screen.dart';
 import 'features/explore/presentation/explore_search_screen.dart';
+import 'features/explore/presentation/recruiters_list_screen.dart';
 import 'features/home/routes.dart';
 import 'features/m4_common/m4_hub_screen.dart';
 import 'features/media/presentation/media_gallery_screen.dart';
@@ -88,6 +90,8 @@ class MyApp extends ConsumerWidget {
         '/messages': (_) => const ConversationsScreen(),
         '/events': (_) => const EventsScreen(),
         '/explore': (_) => const ExploreSearchScreen(),
+        '/coaches': (_) => const CoachesListScreen(),
+        '/recruiters': (_) => const RecruitersListScreen(),
         '/opportunities': (_) => const OpportunitiesScreen(),
         '/applications': (_) => const ApplicationsScreen(),
         '/recognition': (_) => const RecognitionScreen(),
