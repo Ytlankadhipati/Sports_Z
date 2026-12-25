@@ -36,7 +36,10 @@ finally:
 
 
 @pytest.fixture()
-def client():
+def client(monkeypatch):
+    import app.core.dependencies as deps
+
+    monkeypatch.setattr(deps, "resolve_firebase_user", _stub.resolve_firebase_user)
     app = FastAPI()
     register_error_handlers(app)
     app.include_router(auth_router.router)

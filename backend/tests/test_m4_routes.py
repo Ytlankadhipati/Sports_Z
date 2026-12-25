@@ -165,7 +165,12 @@ def test_active_role_header_must_be_a_held_role(api):
     *_, deps = api
     from app.core.authz import InvalidActiveRole
     from fastapi import HTTPException
-    user = {"user_id": "u", "role": "athlete"}
+    user = {
+        "user_id": "u",
+        "role": "athlete",
+        "platform_blocked": False,
+        "verification_status": "unverified",
+    }
     assert deps.get_viewer_context(user, "athlete").active_role == "athlete"
     with pytest.raises(HTTPException) as e:
         deps.get_viewer_context(user, "admin")

@@ -2,19 +2,16 @@ import uuid
 from datetime import date
 from unittest.mock import patch
 
+import mongomock
 import pytest
 from fastapi.testclient import TestClient
 from pymongo.errors import PyMongoError
 from pydantic import ValidationError
 
 from main import app
-from app.core.database import (
-    users_collection,
-    athlete_profiles_collection,
-    sports_ids_collection,
-    sports_collection,
-    organizations_collection,
-)
+import app.core.database as database_module
+import app.modules.identity.firebase_auth_service as firebase_auth_module
+import app.modules.identity.profile_repository as profile_repo_module
 from app.modules.identity.profile_schema import (
     AthleteProfileResponse,
     PhysicalStats,
@@ -23,7 +20,46 @@ from app.modules.identity.profile_schema import (
     PrivacySettings,
 )
 
+users_collection = None
+athlete_profiles_collection = None
+sports_ids_collection = None
+sports_collection = None
+organizations_collection = None
+
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _isolated_mongo(monkeypatch):
+    """Isolate every profile test from any real/running MongoDB instance."""
+    global users_collection, athlete_profiles_collection, sports_ids_collection
+    global sports_collection, organizations_collection
+
+    mock_db = mongomock.MongoClient()["sportsz_test"]
+    fake_users = mock_db["users"]
+    fake_profiles = mock_db["athlete_profiles"]
+    fake_ids = mock_db["sports_ids"]
+    fake_sports = mock_db["sports"]
+    fake_orgs = mock_db["organizations"]
+
+    mapping = {
+        "users_collection": fake_users,
+        "athlete_profiles_collection": fake_profiles,
+        "sports_ids_collection": fake_ids,
+        "sports_collection": fake_sports,
+        "organizations_collection": fake_orgs,
+    }
+    for name, col in mapping.items():
+        monkeypatch.setattr(database_module, name, col, raising=False)
+        monkeypatch.setattr(firebase_auth_module, name, col, raising=False)
+        monkeypatch.setattr(profile_repo_module, name, col, raising=False)
+
+    users_collection = fake_users
+    athlete_profiles_collection = fake_profiles
+    sports_ids_collection = fake_ids
+    sports_collection = fake_sports
+    organizations_collection = fake_orgs
+    yield
 
 
 @pytest.fixture
