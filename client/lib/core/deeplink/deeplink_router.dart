@@ -24,6 +24,8 @@ class DeeplinkRouter {
     '/messages': '/messages',
     '/events': '/events',
     '/explore': '/explore',
+    '/coaches': '/coaches',
+    '/recruiters': '/recruiters',
     '/opportunities': '/opportunities',
     '/saved': '/saved',
     '/applications': '/applications',

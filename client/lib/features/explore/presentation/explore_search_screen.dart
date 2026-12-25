@@ -95,6 +95,33 @@ class _ExploreSearchScreenState extends ConsumerState<ExploreSearchScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.s),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
+            child: Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () => DeeplinkRouter.open(context, '/coaches'),
+                    icon: const Icon(Icons.sports, color: AppColors.gold),
+                    label: const Text('Coaches'),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.s),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    onPressed: () =>
+                        DeeplinkRouter.open(context, '/recruiters'),
+                    icon: const Icon(
+                      Icons.business_center_outlined,
+                      color: AppColors.gold,
+                    ),
+                    label: const Text('Recruiters'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.s),
           Expanded(
             child: FutureBuilder<List<ExploreSearchResult>>(
               future: _future,
