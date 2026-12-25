@@ -152,6 +152,40 @@ class _Content extends StatelessWidget {
           )
         else
           ..._spaced(upcoming.take(3).map(UpcomingRow.new)),
+        const SizedBox(height: AppSpacing.xxl),
+
+        const SectionTitle('Quick access'),
+        const SizedBox(height: AppSpacing.s),
+        GridView.count(
+          crossAxisCount: 2,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: AppSpacing.s,
+          crossAxisSpacing: AppSpacing.s,
+          childAspectRatio: 2.8,
+          children: [
+            _QuickLinkTile(
+              icon: Icons.dashboard_outlined,
+              label: 'Dashboard',
+              onTap: () => _open(context, '/dashboard'),
+            ),
+            _QuickLinkTile(
+              icon: Icons.search,
+              label: 'Explore',
+              onTap: () => _open(context, '/explore'),
+            ),
+            _QuickLinkTile(
+              icon: Icons.assignment_outlined,
+              label: 'Applications',
+              onTap: () => _open(context, '/applications'),
+            ),
+            _QuickLinkTile(
+              icon: Icons.workspace_premium_outlined,
+              label: 'Recognition',
+              onTap: () => _open(context, '/recognition'),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -159,6 +193,43 @@ class _Content extends StatelessWidget {
   List<Widget> _spaced(Iterable<Widget> items) => [
     for (final w in items) ...[w, const SizedBox(height: AppSpacing.s)],
   ];
+}
+
+class _QuickLinkTile extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+  const _QuickLinkTile({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    borderRadius: AppRadius.cardAll,
+    child: Container(
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
+      decoration: BoxDecoration(
+        color: AppColors.backgroundSecondary,
+        borderRadius: AppRadius.cardAll,
+      ),
+      child: Row(
+        children: [
+          Icon(icon, color: AppColors.gold, size: 20),
+          const SizedBox(width: AppSpacing.s),
+          Expanded(
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _EmptyBlock extends StatelessWidget {
